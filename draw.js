@@ -11,6 +11,11 @@ const Draw = (() => {
     redstone: ['#d42a1e', 12], barrel: ['#8a6338', 7, 'planks'], barrelTop: ['#a97c48', 7, 'ring'], wood: ['#a98250', 5, 'planks'], dripstone: ['#8d6c58', 9],
     white: ['#f4f4f0', 3], red: ['#d23c2a', 3], beak: ['#eda63a', 3], amethyst: ['#7d57b8', 14], shard: ['#c39bf0', 10], cage: ['#24303c', 6, 'cage'], bone: ['#eae6d2', 5],
   };
+  // Things that are not a block get a small tile in their own colour.
+  const ITEMS = { melon_slice: '#d8453a', arrow: '#b9b4a6', gunpowder: '#77777a', rotten_flesh: '#9b5a3a', string: '#e8e8e4', spider_eye: '#8f1f33', ender_pearl: '#1f6f63', blaze_rod: '#f0b32c', glowstone_dust: '#f2cf5c', sugar: '#f3f3f6', glass_bottle: '#b9dbe8', stick: '#8b6437',
+    gold_nugget: '#f6cf3f', gold_ingot: '#f6cf3f', copper_ingot: '#d07a50', coal: '#2c2c30', wither_skeleton_skull: '#33353a', slime_ball: '#74c05c', magma_cream: '#d98a3a', ghast_tear: '#d6ecea', porkchop: '#ee9a94', leather: '#a5603a', prismarine_shard: '#5fa79a', prismarine_crystals: '#bfe3d6', cod: '#b59a7c',
+    shulker_shell: '#97679a', feather: '#f2f2f2', chicken: '#efc0a8', beef: '#c23b34', poppy: '#d92f25', poisonous_potato: '#9fb04c' };
+  for (const [id, colour] of Object.entries(ITEMS)) TEX[id] = [colour, 8];
   const hash = (n) => { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d); n = Math.imul(n ^ (n >>> 12), 0x297a2d39); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
   const cache = new Map();
   function texture(name, light) {
@@ -67,7 +72,7 @@ const Draw = (() => {
     tank: () => [[0, 0, 0, 1, 1, 1, 'water', null, 0.35]],
     oak_log: () => cube('barrel', { '+y': 'barrelTop' }), quartz: () => [[0.2, 0, 0.2, 0.8, 0.5, 0.8, 'white']],
   };
-  const shape = (b) => (SHAPE[b.id] ? SHAPE[b.id](b) : TEX[b.id] ? cube(b.id) : /seeds$/.test(b.id) ? rods('leaf', 0.25, four, 0.2) : cube('cobblestone'));
+  const shape = (b) => (SHAPE[b.id] ? SHAPE[b.id](b) : ITEMS[b.id] ? [[0.12, 0, 0.12, 0.88, 0.4, 0.88, b.id]] : TEX[b.id] ? cube(b.id) : /seeds$/.test(b.id) ? rods('leaf', 0.25, four, 0.2) : cube('cobblestone'));
 
   // Quarter turns around the middle of the plan. The camera looks from +x, +z after turning.
   const TURN = [(x, z) => [x, z], (x, z) => [z, -x], (x, z) => [-x, -z], (x, z) => [-z, x]];
@@ -128,6 +133,7 @@ const Draw = (() => {
     spawner: [...[0, 1, 2, 3, 4].flatMap((x) => [0, 1, 2, 3, 4].map((z) => b(x, 0, z, 'cobblestone'))), b(2, 1, 2, 'spawner'), b(4, 1, 0, 'cobblestone'), b(0, 1, 4, 'cobblestone')],
     mobs: [...[0, 1, 2, 3].flatMap((x) => [0, 1, 2, 3].map((z) => b(x, 0, z, (x === 1 || x === 2) && (z === 1 || z === 2) ? 'hopper' : 'cobblestone'))), b(1, 1, 1, 'bone'), b(2, 1, 2, 'bone'), ...[1, 2].flatMap((y) => [[3, 3], [3, 2], [3, 1], [2, 3], [1, 3]].map(([x, z]) => b(x, y, z, 'cobblestone'))), b(0, 1, 3, 'barrel')],
   };
-  return { paint, SCENES, SHAPE, TEX };
+  const known = (id) => id in SHAPE || id in TEX || /seeds$/.test(id);
+  return { paint, SCENES, known };
 })();
 globalThis.Draw = Draw;

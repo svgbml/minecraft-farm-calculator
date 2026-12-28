@@ -152,7 +152,10 @@ test('every farm has its texts, names and pictures', () => {
       if (plan) for (const id of Calc.materials(plan(Calc.DEFAULTS), 1).keys()) assert.ok(Data.names[l][id], id);
     }
     if (!plan) assert.ok(Draw.SCENES[f], f);
+    if (plan) { const m = Calc.materials(plan(Calc.DEFAULTS), 1); for (const id of [...m.keys(), ...Calc.raw(m).keys()]) assert.ok(Draw.known(id), `no picture: ${id}`); }
+    for (const [id] of Calc.run({ ...Calc.DEFAULTS, farm: f }).items) assert.ok(Draw.known(id), `no picture: ${id}`);
   }
+  for (const d of Object.values(Data.mobs).flat()) assert.ok(Draw.known(d.item), `no picture: ${d.item}`);
 });
 
 // ---------- the same in every tool: keep these ----------
