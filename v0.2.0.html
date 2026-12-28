@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://raw.githubusercontent.com/svgbml/minecraft-farm-calculator/program/; form-action 'none'; base-uri 'none'">
+<title>Minecraft-farmrekenaar</title>
+<link rel="icon" href="data:,">
+<style>
+/* The page is a slice through the world: the farm floats in the sky, the harvest lies in the soil, the materials in the stone, the sources in the bedrock.
+   Dark = night. Headings in Jersey 10, the rest in the font of the device. */
+@font-face { font-family:Pixel; src:url(data:font/woff2;base64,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) format("woff2"); font-weight:400 }
+:root { color-scheme:light dark;
+  --sky:light-dark(#a6cdf5,#131b3a); --sky-2:light-dark(#d9ebfb,#2b3869); --ink:light-dark(#14253d,#e8edfb); --soft:light-dark(#2e4664,#b9c5e6);
+  --field:light-dark(#fff,#1b2549); --edge:light-dark(#5b7ea6,#6c7db5); --pick:light-dark(#14253d,#ffd75e); --pick-ink:light-dark(#fff,#14182c);
+  --grass:light-dark(#6fae3f,#3c6b2a); --soil:light-dark(#6b4629,#3f2a1a); --soil-2:light-dark(#7d5534,#51371f); --soil-ink:#fff4e4;
+  --stone:light-dark(#5a5e64,#33363c); --stone-2:light-dark(#6a6f76,#42464e); --bed:light-dark(#2c2e33,#17181c); --pale:#eef0f3; --focus:light-dark(#b3261e,#ffd75e);
+  --pixel:Pixel,"Trebuchet MS",sans-serif }
+:root[data-theme=light] { color-scheme:light }
+:root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--bed); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+[hidden] { display:none !important }
+.hide { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+h1, h2, h3 { font-family:var(--pixel); font-weight:400; margin:0; line-height:1.15 }
+h1 { font-size:2.1rem }
+h2 { font-size:2.3rem }
+h3 { font-family:inherit; font-weight:700; font-size:1.1rem }
+p { margin:0; max-width:70ch }
+button, select, input[type=number] { font:inherit; min-height:44px; padding:.35rem .8rem; border:2px solid var(--edge); border-radius:0; background:var(--field); color:var(--ink) }
+button, select { cursor:pointer }
+button:hover { border-color:var(--pick) }
+.act { background:var(--pick); color:var(--pick-ink); border-color:var(--pick) }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+.check { display:flex; gap:.5rem; align-items:center; min-height:44px; cursor:pointer }
+.check input, #goals input { width:1.2rem; height:1.2rem; accent-color:var(--pick); margin:0 }
+.n { text-align:right; font-variant-numeric:tabular-nums }
+
+#update { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:.6rem 1.25rem; background:light-dark(#fff1bd,#4a3c10) }
+#update p { flex:1 1 18rem }
+
+#sky { background:linear-gradient(var(--sky),var(--sky-2)); padding:1rem clamp(1rem,3vw,2.5rem) 1.5rem; display:grid; gap:1rem 2rem }
+header { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center }
+header #status { flex:1; color:var(--soft) }
+#farms { display:flex; gap:.35rem; overflow-x:auto; padding:.3rem; margin:-.3rem }
+#farms button { display:flex; align-items:center; gap:.55rem; text-align:left; white-space:nowrap; background:none; border-color:transparent; padding:.2rem .7rem .2rem .3rem }
+#farms button:hover { border-color:var(--edge) }
+#farms button[aria-pressed=true] { background:var(--pick); color:var(--pick-ink); border-color:var(--pick) }
+.icon { width:32px; height:32px; flex:none }
+#scene { margin:0; min-width:0; display:flex; flex-direction:column }
+#view { width:100%; height:clamp(260px,44vh,460px); display:block }
+figcaption { display:grid; gap:.4rem; color:var(--soft) }
+#layerBox { display:flex; align-items:center; gap:.6rem; min-height:44px }
+#layer { width:9rem; accent-color:var(--pick) }
+#ask { display:grid; gap:.9rem; align-content:start; min-width:0 }
+#answer { font-size:1.15rem; line-height:1.3 }
+#big { display:block; font:400 clamp(4.2rem,8vw,6.4rem)/.8 var(--pixel); margin-bottom:.1em; overflow-wrap:anywhere }
+fieldset { border:0; margin:0; padding:0; display:grid; gap:.1rem }
+legend, summary { font-weight:600; font-size:1.05rem; padding:0 }
+summary { cursor:pointer; line-height:44px }
+#goals label { display:flex; gap:.6rem; align-items:center; min-height:40px; cursor:pointer }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.6rem .8rem; align-items:start }
+.fields label { display:grid; gap:.2rem; min-width:0 }
+.fields label.check { display:flex; padding-top:1.6rem }
+.fields select, .fields input[type=number] { width:100% }
+.fields small { color:var(--soft) }
+
+main section { padding:0 clamp(1rem,3vw,2.5rem) 2rem; color:var(--soil-ink) }
+.inner { max-width:76rem; display:grid; gap:1rem }
+/* the edge of the grass hangs over the soil in steps */
+#grass { background:var(--soil); position:relative; padding-top:4.2rem }
+#grass::before { content:""; position:absolute; inset:0 0 auto; height:40px; background:
+  conic-gradient(var(--grass) 0 0) 0 0/100% 16px no-repeat, conic-gradient(var(--grass) 0 0) 0 16px/64px 8px repeat-x,
+  linear-gradient(90deg,var(--grass) 24px,transparent 0) 0 16px/96px 16px repeat-x, linear-gradient(90deg,transparent 48px,var(--grass) 0 64px,transparent 0) 0 16px/112px 24px repeat-x }
+#stone { background:var(--stone); color:var(--pale); padding-top:2rem }
+#bedrock { background:var(--bed); color:var(--pale); padding-top:2rem }
+.scroll { overflow-x:auto }
+table { border-collapse:collapse; width:100% }
+th, td { text-align:left; padding:.45rem 1rem .45rem 0; font-weight:400 }
+thead th { font-weight:600; white-space:nowrap }
+thead th.n { padding-left:1rem }
+tbody tr { border-top:2px solid var(--soil-2) }
+tbody tr:first-child td, tbody tr:first-child th { font-size:1.15rem; font-weight:600 }
+.name { display:flex; gap:.6rem; align-items:center }
+#notes, #sources { margin:0; padding-left:1.2rem; display:grid; gap:.3rem; max-width:80ch }
+.head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1.5rem; align-items:center }
+#mats { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); gap:4px }
+#mats li { background:var(--stone-2); padding:.6rem .8rem; display:grid; grid-template-columns:32px 1fr auto; gap:0 .7rem; align-items:center }
+#mats b { font-size:1.15rem; font-variant-numeric:tabular-nums }
+#mats small { grid-column:2/-1 }
+#bedrock a, #stone a { color:#a9d3ff }
+#legal { color:#c3c7cf }
+dialog { border:0; padding:1.5rem; max-width:min(44rem,92vw); color:var(--ink); background:var(--field) }
+dialog::backdrop { background:rgba(10,16,34,.7) }
+dialog h3 { margin:1rem 0 .3rem }
+dialog ul { margin:0; padding-left:1.2rem }
+dialog form { margin-top:1rem }
+dialog a { color:inherit }
+
+@media (min-width:1080px) {
+  #sky { grid-template-columns:13.5rem minmax(0,1fr) 23rem; min-height:92vh; align-items:start }
+  header { grid-column:1/-1 }
+  #farms { flex-direction:column; overflow:visible }
+  #view { height:min(62vh,600px) }
+}
+@media (max-width:1079px) { #farms { max-width:calc(100vw - 2 * clamp(1rem,3vw,2.5rem) + .6rem) } #scene { order:1 } #ask { order:2 } }
+@media (max-width:520px) { th, td { padding-right:.6rem } thead th.n { padding-left:.4rem } #out .icon, #out td:nth-child(2), #perOne { display:none } }
+@media print { #farms, #scene, header .row, button, #more { display:none !important } #sky, main section { background:none; color:#000 } }
+</style>
+</head>
+<body>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<div id="sky">
+  <header>
+    <h1 data-t="app"></h1>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <label class="pick"><span class="hide" data-t="theme"></span><select id="theme"></select></label>
+      <button type="button" id="lang"></button>
+      <button type="button" id="help" data-t="help"></button>
+      <button type="button" id="clear" data-t="reset"></button>
+    </div>
+  </header>
+  <nav id="farms" aria-labelledby="farmsTitle"><h2 id="farmsTitle" class="hide" data-t="farms"></h2></nav>
+  <figure id="scene">
+    <canvas id="view" role="img"></canvas>
+    <figcaption>
+      <div class="row" id="viewTools">
+        <button type="button" id="turn" data-t="turn"></button>
+        <label id="layerBox"><span id="layerText"></span><input type="range" id="layer" min="0" max="5" step="1"></label>
+      </div>
+      <p id="caption"></p>
+    </figcaption>
+  </figure>
+  <section id="ask" aria-labelledby="answer">
+    <p id="answer" aria-live="polite"><strong id="big"></strong> <span id="what"></span></p>
+    <p id="build"></p>
+    <fieldset id="goals"><legend data-t="goal"></legend></fieldset>
+    <div id="goalFields" class="fields"></div>
+    <details id="more" open><summary data-t="settings"></summary><div id="options" class="fields"></div></details>
+  </section>
+</div>
+<main>
+  <section id="grass">
+    <div class="inner">
+      <h2 data-t="output"></h2>
+      <div class="scroll"><table>
+        <thead><tr><th data-t="item"></th><th class="n" id="perOne"></th><th class="n" data-t="perHour"></th><th class="n" id="inHours"></th><th class="n" data-t="stacks"></th></tr></thead>
+        <tbody id="out"></tbody>
+      </table></div>
+      <ul id="notes"></ul>
+    </div>
+  </section>
+  <section id="stone">
+    <div class="inner">
+      <div class="head"><h2 data-t="materials"></h2>
+        <div class="row" id="matTools">
+          <label class="check"><input type="checkbox" id="rawToggle"><span data-t="raw"></span></label>
+          <button type="button" id="save" data-t="save"></button>
+        </div></div>
+      <p id="matText"></p>
+      <ul id="mats"></ul>
+    </div>
+  </section>
+  <section id="bedrock">
+    <div class="inner">
+      <h2 data-t="how"></h2>
+      <p id="howText"></p>
+      <h3 data-t="sources"></h3>
+      <ul id="sources"></ul>
+      <p id="legal" data-t="legal"></p>
+    </div>
+  </section>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script>
+'use strict';
+// Everything that differs per tool and is needed in more than one place.
+const TOOL = {
+  id: 'minecraft-farm-calculator',          // name of the repository; also the prefix for everything stored in the browser
+  version: '0.2.0',      // the release gets the same number, with a v in front
+  file: 'Minecraft-Farm-Calculator.html',      // the finished program in dist/
+  connect: [],
+};
+if (typeof module !== 'undefined') module.exports = TOOL;
+</script>
+<script>
+'use strict';
+// Texts of the shared parts. The texts of the tool itself are in text.js; a text there with the same name wins.
+globalThis.KIT_TEXT = {
+  nl: {
+    other: 'English', help: 'Uitleg', close: 'Sluiten', clear: 'Leegmaken', release: 'Laat los om te openen', limitsTitle: 'Waar je op moet letten',
+    theme: 'Weergave', theme_system: 'Zoals het apparaat', theme_light: 'Licht', theme_dark: 'Donker',
+    networkTitle: 'Internet', networkSealed: 'Je bestanden blijven op je eigen computer. Zodra je een bestand opent, blokkeert de browser elke verbinding, tot je op Leegmaken klikt.',
+    networkOther: 'Het programma haalt gegevens op bij: {hosts}.', networkUpdates: 'Het gedownloade programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is.', versionNow: 'Dit is versie {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Feedback geven op GitHub', feedbackText: 'Opent een bericht op GitHub met alleen de naam en versie van dit programma, je browser en de taal al ingevuld. Je leest het na en verstuurt het zelf. Daarvoor heb je een GitHub-account nodig, en iedereen kan het bericht lezen.',
+    feedbackWhat: '**Wat gaat er mis, of wat mis je?**', feedbackBefore: '**Wat deed je vlak daarvoor?**', feedbackPublic: '_Iedereen kan dit lezen. Zet er geen zaakgegevens, namen of eigen bestanden in._',
+    feedbackLang: 'Nederlands', feedbackFile: 'geopend als bestand', feedbackWeb: 'geopend op een website',
+    progressOpen: 'Naar mijn voortgang', progressText: 'zet deze totalen op één pagina met die van de andere oefentools. Ze blijven in je browser.',
+    updateNew: 'Versie {v} staat klaar; je gebruikt {now}. Klik op Bijwerken en kies dit programmabestand om het te vervangen.',
+    updateInstall: 'Bijwerken', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Zoek nu', updateAuto: 'Elke dag automatisch naar updates zoeken', updatePage: 'Alle versies op GitHub',
+    updateBusy: 'Bezig met zoeken.', updateNone: 'Je hebt de nieuwste versie.', updateFail: 'Zoeken lukte niet. Controleer je internetverbinding of probeer het later opnieuw.',
+    updateSealed: 'Er is een bestand open, dus internet is geblokkeerd. Klik eerst op Leegmaken.',
+    updateSaved: 'Versie {v} staat bij je downloads. Open dat bestand; het oude kun je weggooien.', updateWriteFail: 'Vervangen lukte niet. Download versie {v} via Uitleg, Alle versies op GitHub.',
+    updateDone: 'Bijgewerkt naar versie {v}.', updateElsewhere: 'Versie {v} is opgeslagen, maar dit is nog het oude bestand. Open het nieuwe.',
+  },
+  en: {
+    other: 'Nederlands', help: 'Help', close: 'Close', clear: 'Clear', release: 'Release to open', limitsTitle: 'Keep in mind',
+    theme: 'Appearance', theme_system: 'Same as device', theme_light: 'Light', theme_dark: 'Dark',
+    networkTitle: 'Internet', networkSealed: 'Your files stay on your own computer. As soon as you open a file, the browser blocks every connection, until you click Clear.',
+    networkOther: 'The program gets data from: {hosts}.', networkUpdates: 'The downloaded program asks GitHub at most once a day whether there is a new version.', versionNow: 'This is version {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Give feedback on GitHub', feedbackText: 'Opens a message on GitHub with only the name and version of this program, your browser and the language filled in. You read it and send it yourself. You need a GitHub account for that, and everyone can read the message.',
+    feedbackWhat: '**What goes wrong, or what is missing?**', feedbackBefore: '**What did you do just before that?**', feedbackPublic: '_Everyone can read this. Do not include case data, names or your own files._',
+    feedbackLang: 'English', feedbackFile: 'opened as a file', feedbackWeb: 'opened on a website',
+    progressOpen: 'To my progress', progressText: 'puts these totals on one page with those of the other practice tools. They stay in your browser.',
+    updateNew: 'Version {v} is ready; you are using {now}. Click Update and choose this program file to replace it.',
+    updateInstall: 'Update', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Check now', updateAuto: 'Check for updates automatically every day', updatePage: 'All versions on GitHub',
+    updateBusy: 'Checking.', updateNone: 'You have the latest version.', updateFail: 'Checking failed. Check your internet connection or try again later.',
+    updateSealed: 'A file is open, so internet is blocked. Click Clear first.',
+    updateSaved: 'Version {v} is in your downloads. Open that file; you can delete the old one.', updateWriteFail: 'Replacing failed. Download version {v} through Help, All versions on GitHub.',
+    updateDone: 'Updated to version {v}.', updateElsewhere: 'Version {v} is saved, but this is still the old file. Open the new one.',
+  },
+};
+</script>
+<script>
+'use strict';
+// Shared by all tools made from the starter kit: files, tables, language, theme, storage and updates.
+// Keep changes for one tool in app.js, so that this file stays the same everywhere.
+
+// ---------- without a screen (also used by test.js) ----------
+const Kit = {
+  // Reads comma, semicolon or tab separated text, with quotes, into rows of cells.
+  parseCsv(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/, 1)[0].replace(/"[^"]*"/g, '');
+    const sep = [';', '\t', ','].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    const endRow = () => { row.push(cell); if (row.length > 1 || row[0].trim()) rows.push(row); row = []; cell = ''; };
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else if (c === '"' && cell === '') quoted = true;
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; endRow(); }
+      else cell += c;
+    }
+    if (cell || row.length) endRow();
+    return rows;
+  },
+  // Dutch Excel expects a semicolon and a decimal comma. Text that Excel would run as a formula gets an apostrophe.
+  toCsv(rows, lang) {
+    const nl = lang === 'nl', sep = nl ? ';' : ',';
+    const cell = (v) => {
+      if (typeof v === 'number') return nl ? String(v).replace('.', ',') : String(v);
+      let s = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(s) && Kit.number(s) === null) s = `'${s}`;
+      return /[";,\t\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    return '\uFEFF' + rows.map((r) => r.map(cell).join(sep)).join('\r\n') + '\r\n';
+  },
+  // '1.234,5', '1,234.5', '12,4' and '1e-3' become numbers; anything else becomes null.
+  // One separator is read as the decimal sign, so '1.234' is 1.234.
+  number(s) {
+    s = String(s).trim().replace(/[\s\u00a0\u202f]/g, '');
+    if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replaceAll('.', '').replace(',', '.');
+    else if (/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s) || /^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) s = s.replaceAll(',', '');
+    else s = s.replace(',', '.');
+    return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : null;
+  },
+  isNewer(a, b) { // is version a newer than version b?
+    const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+    const i = x.findIndex((n, k) => n !== y[k]);
+    return i >= 0 && x[i] > y[i];
+  },
+};
+globalThis.Kit = Kit;
+
+if (typeof document !== 'undefined') {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // ---------- storage ----------
+  // All tools on svgbml.github.io share one storage, so every key starts with the name of the tool.
+  const recall = (key, fallback = null) => { try { return JSON.parse(localStorage.getItem(`${TOOL.id}:${key}`)) ?? fallback; } catch { return fallback; } };
+  const remember = (key, value) => { try { localStorage.setItem(`${TOOL.id}:${key}`, JSON.stringify(value)); return true; } catch { return false; } };
+
+  // ---------- language and theme ----------
+  let lang = recall('lang') || (navigator.language.startsWith('nl') ? 'nl' : 'en');
+  const all = (key) => TEXT[lang][key] ?? KIT_TEXT[lang][key];
+  const t = (key, vars = {}) => all(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const num = (n, digits = 2) => (n === null ? '' : n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: digits }));
+  const themes = ['system', 'light', 'dark'];
+  let theme = recall('theme', 'system');
+  function setTheme() {
+    if (theme === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+    $('theme').value = theme;
+  }
+  function renderText() {
+    document.documentElement.lang = lang;
+    document.title = t('app');
+    document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+    $('lang').textContent = t('other');
+    $('lang').lang = lang === 'nl' ? 'en' : 'nl';
+    $('limits').replaceChildren(...all('limits').map((x) => el('li', {}, x)));
+    $('network').textContent = [TOOL.connect.length ? t('networkOther', { hosts: TOOL.connect.map((u) => new URL(u).host).join(', ') }) : t('networkSealed'), t('networkUpdates'), t('versionNow', { v: TOOL.version })].join(' ');
+    $('theme').replaceChildren(...themes.map((x) => el('option', { value: x }, t('theme_' + x))));
+    setTheme();
+    renderFeedback();
+    renderUpdate();
+    render(); // in app.js
+  }
+
+  // ---------- files ----------
+  function download(name, content, type = 'text/csv') {
+    const a = el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  // UTF-8, or the older Windows encoding that Excel and many instruments still write.
+  async function readText(file) {
+    const bytes = await file.arrayBuffer();
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+  }
+  // Calls open(files) for the file button and for files dropped anywhere in the window.
+  function onFiles(open) {
+    let depth = 0;
+    const hint = (on) => { $('hint').hidden = !on; };
+    const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
+    $('files').onchange = async (e) => { const list = [...e.target.files]; e.target.value = ''; if (list.length) { seal(); await open(list); } };
+    addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth++; hint(true); });
+    addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; hint(false); } });
+    addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    addEventListener('drop', async (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; hint(false); const list = [...e.dataTransfer.files]; if (list.length) { seal(); await open(list); } });
+  }
+
+  // ---------- feedback ----------
+  // Fills in a new issue on GitHub. The person sees it there and sends it. Nothing from the person's files, answers or
+  // screen may go in here: only the name and version of the tool, the browser and the language.
+  function browserName(ua = navigator.userAgent) {
+    const [, name, v] = [['Edge', /Edg\w*\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]]
+      .map(([n, re]) => [re.test(ua), n, ua.match(re)?.[1]]).find(([ok]) => ok) ?? [];
+    const on = [['Android', /Android/], ['iPhone/iPad', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Macintosh/], ['Linux', /Linux|CrOS/]].find(([, re]) => re.test(ua))?.[0];
+    return [name ? `${name} ${v}` : '?', on].filter(Boolean).join(', ');
+  }
+  function feedbackUrl() {
+    const facts = [`${TOOL.id} ${TOOL.version}`, browserName(), t('feedbackLang'), t(location.protocol === 'file:' ? 'feedbackFile' : 'feedbackWeb')];
+    const body = `${t('feedbackWhat')}\n\n\n\n${t('feedbackBefore')}\n\n\n\n${t('feedbackPublic')}\n\n---\n${facts.join('\n')}\n`;
+    return `https://github.com/svgbml/${TOOL.id}/issues/new?body=${encodeURIComponent(body)}`;
+  }
+  const feedbackBox = el('div', { id: 'feedback' }); // the kit makes this itself, so index.html needs nothing for it
+  function renderFeedback() {
+    feedbackBox.replaceChildren(el('h3', {}, t('feedbackTitle')), el('p', {}, t('feedbackText')),
+      el('p', {}, el('a', { href: feedbackUrl(), target: '_blank', rel: 'noreferrer' }, t('feedbackOpen'))));
+    if (!feedbackBox.isConnected) $('updates').before(feedbackBox);
+  }
+
+  // ---------- progress of practice tools ----------
+  // Puts a link after an element that opens the page with the results of all practice tools.
+  // parts: [[name nl, name en, right, total], ...] in whole numbers, counted since the results were last cleared.
+  // points: the numbers are points instead of questions. Call it each time the results are drawn; without results it hides.
+  // Leave out a total whose parts are in the list too, or answers count twice. The part after # is not sent to a server.
+  const bothNames = (key) => [TEXT.nl[key], TEXT.en[key]];
+  const progressBox = el('p', { id: 'progressLink' });
+  function showProgress(after, parts, points = false) {
+    const p = parts.filter((x) => x[3] > 0);
+    const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ v: 1, t: TOOL.id, k: points ? 'p' : 'n', p }))));
+    const href = `https://svgbml.github.io/#voortgang=${code.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+    progressBox.replaceChildren(el('a', { href, target: '_blank', rel: 'noreferrer' }, t('progressOpen')), ` ${t('progressText')}`);
+    progressBox.hidden = !p.length;
+    if (!progressBox.isConnected) after.after(progressBox);
+  }
+
+  // ---------- updates ----------
+  // The release workflow puts the newest program and latest.json on the branch "program".
+  // Only for the downloaded file: a page on the web is always the newest version.
+  const canUpdate = location.protocol === 'file:';
+  const source = `https://raw.githubusercontent.com/svgbml/${TOOL.id}/program/`;
+  const releases = `https://github.com/svgbml/${TOOL.id}/releases/latest`;
+  let updateState = null, newest = null, later = false, sealed = false; // newest: { version, bytes }, downloaded and checked
+  const get = async (name) => {
+    const r = await fetch(source + name, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(r.status);
+    return r;
+  };
+  function renderUpdate() {
+    const vars = { v: newest?.version, now: TOOL.version };
+    $('update').hidden = !newest || later;
+    $('updateText').textContent = newest ? t(updateState === 'updateSaved' || updateState === 'updateWriteFail' ? updateState : 'updateNew', vars) : '';
+    $('updates').hidden = !canUpdate;
+    $('updateAuto').checked = recall('auto', true);
+    $('updateCheck').disabled = sealed || updateState === 'updateBusy';
+    $('updatePage').href = releases;
+    $('updateState').textContent = sealed && !newest ? t('updateSealed') : updateState ? t(updateState, vars) : '';
+  }
+  async function checkUpdate() {
+    updateState = 'updateBusy';
+    renderUpdate();
+    try {
+      const { version, sha256 } = await (await get('latest.json')).json();
+      if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('version');
+      remember('newest', version);
+      if (Kit.isNewer(version, TOOL.version)) {
+        const bytes = await (await get(`v${version}.html`)).arrayBuffer();
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (hash !== sha256) throw new Error('incomplete download');
+        newest = { version, bytes };
+        later = false;
+        updateState = 'updateNew';
+      } else updateState = 'updateNone';
+    } catch { updateState = 'updateFail'; } // offline, no release yet, or an incomplete download
+    remember('checked', Date.now());
+    renderUpdate();
+  }
+  // Chrome and Edge can replace the program itself; other browsers save the new file as a download.
+  async function installUpdate() {
+    const { version, bytes } = newest;
+    if (!globalThis.showSaveFilePicker) {
+      download(TOOL.file, bytes, 'text/html');
+      updateState = 'updateSaved';
+      return renderUpdate();
+    }
+    try {
+      const own = decodeURIComponent(location.pathname.split('/').pop()) || TOOL.file;
+      const handle = await showSaveFilePicker({ id: 'program', startIn: 'downloads', suggestedName: own, types: [{ accept: { 'text/html': ['.html'] } }] });
+      const out = await handle.createWritable();
+      await out.write(bytes);
+      await out.close();
+      remember('installed', version);
+      location.reload(); // the same file, now with the new version in it
+    } catch (e) {
+      if (e.name === 'AbortError') return; // the person closed the window
+      updateState = 'updateWriteFail';
+      renderUpdate();
+    }
+  }
+  // After this the browser refuses every connection until the page is loaded again.
+  // onFiles calls it; call it yourself when private data comes in another way, such as typing or pasting.
+  function seal() {
+    if (sealed || TOOL.connect.length) return;
+    sealed = true;
+    document.head.append(el('meta', { httpEquiv: 'Content-Security-Policy', content: "connect-src 'none'" }));
+    renderUpdate();
+  }
+
+  // ---------- start ----------
+  // app.js calls this once, after it has defined render().
+  function start() {
+    $('lang').onclick = () => { lang = lang === 'nl' ? 'en' : 'nl'; remember('lang', lang); renderText(); };
+    $('theme').onchange = () => { theme = $('theme').value; remember('theme', theme); setTheme(); };
+    $('help').onclick = () => $('about').showModal();
+    $('clear').onclick = () => location.reload(); // empties everything and allows the update check again
+    $('updateCheck').onclick = checkUpdate;
+    $('updateInstall').onclick = installUpdate;
+    $('updateLater').onclick = () => { later = true; renderUpdate(); };
+    $('updateAuto').onchange = () => remember('auto', $('updateAuto').checked);
+    renderText();
+    const installed = recall('installed'); // set just before the restart after an update
+    if (installed) {
+      remember('installed', null);
+      $('status').textContent = installed === TOOL.version ? t('updateDone', { v: installed }) : t('updateElsewhere', { v: installed });
+      if (installed !== TOOL.version) return;
+    }
+    const known = recall('newest') || TOOL.version;
+    if (canUpdate && recall('auto', true) && (Date.now() - recall('checked', 0) > 864e5 || Kit.isNewer(known, TOOL.version))) checkUpdate();
+  }
+  Object.assign(globalThis, { $, el, recall, remember, t, num, download, readText, onFiles, seal, start, showProgress, bothNames });
+  Object.defineProperty(globalThis, 'lang', { get: () => lang });
+}
+</script>
+<script>
+'use strict';
+// Made by tools/make-data.js from the data files of Minecraft: Java Edition 26.4.1. Do not edit by hand.
+globalThis.Data = {
+  version: '26.4.1',
+  mobs: {
+    zombie: [{"item":"rotten_flesh","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"iron_ingot","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035},{"item":"carrot","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035},{"item":"potato","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035}],
+    skeleton: [{"item":"arrow","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"bone","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    spider: [{"item":"string","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"spider_eye","min":-1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":true,"share":1}],
+    cave_spider: [{"item":"string","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"spider_eye","min":-1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":true,"share":1}],
+    creeper: [{"item":"gunpowder","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    enderman: [{"item":"ender_pearl","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    blaze: [{"item":"blaze_rod","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":true,"share":1}],
+    witch: [{"item":"glowstone_dust","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.2857142857142857},{"item":"sugar","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.2857142857142857},{"item":"spider_eye","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.2857142857142857},{"item":"glass_bottle","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.2857142857142857},{"item":"gunpowder","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.2857142857142857},{"item":"stick","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.5714285714285714},{"item":"redstone","min":4,"max":8,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    zombified_piglin: [{"item":"rotten_flesh","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"gold_nugget","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"gold_ingot","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":1,"first":0.035}],
+    wither_skeleton: [{"item":"coal","min":-1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"bone","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"wither_skeleton_skull","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":1,"first":0.035}],
+    husk: [{"item":"rotten_flesh","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"iron_ingot","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035},{"item":"carrot","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035},{"item":"potato","min":1,"max":1,"looting":0,"chance":0.025,"perLevel":0.01,"player":true,"share":0.3333333333333333,"first":0.035}],
+    drowned: [{"item":"rotten_flesh","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"copper_ingot","min":1,"max":1,"looting":0,"chance":0.11,"perLevel":0.02,"player":true,"share":1,"first":0.13}],
+    slime: [{"item":"slime_ball","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    magma_cube: [{"item":"magma_cream","min":-2,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    ghast: [{"item":"ghast_tear","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"gunpowder","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    hoglin: [{"item":"porkchop","min":2,"max":4,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"leather","min":0,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    guardian: [{"item":"prismarine_shard","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"cod","min":1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.4},{"item":"prismarine_crystals","min":1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":0.4}],
+    shulker: [{"item":"shulker_shell","min":1,"max":1,"looting":0,"chance":0.5,"perLevel":0.0625,"player":false,"share":1,"first":0.5625}],
+    chicken: [{"item":"feather","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"chicken","min":1,"max":1,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    cow: [{"item":"leather","min":0,"max":2,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"beef","min":1,"max":3,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    pig: [{"item":"porkchop","min":1,"max":3,"looting":1,"chance":1,"perLevel":0,"player":false,"share":1}],
+    iron_golem: [{"item":"poppy","min":0,"max":2,"looting":0,"chance":1,"perLevel":0,"player":false,"share":1},{"item":"iron_ingot","min":3,"max":5,"looting":0,"chance":1,"perLevel":0,"player":false,"share":1}],
+  },
+  recipes: {
+    observer: [1,{"cobblestone":6,"redstone":2,"quartz":1}],
+    piston: [1,{"oak_planks":3,"cobblestone":4,"iron_ingot":1,"redstone":1}],
+    hopper: [1,{"iron_ingot":5,"chest":1}],
+    chest: [1,{"oak_planks":8}],
+    barrel: [1,{"oak_planks":6,"oak_slab":2}],
+    cauldron: [1,{"iron_ingot":7}],
+    bucket: [1,{"iron_ingot":3}],
+    oak_fence: [3,{"oak_planks":4,"stick":2}],
+    oak_slab: [6,{"oak_planks":3}],
+    oak_planks: [4,{"oak_log":1}],
+    stick: [4,{"oak_planks":2}],
+    glass: [1,{"sand":1}],
+  },
+  names: {
+    nl: {"amethyst_shard":"Amethistscherf","arrow":"Pijl","bamboo":"Bamboe","barrel":"Vat","beef":"Rauwe biefstuk","beetroot":"Biet","beetroot_seeds":"Bietenzaden","blaze_rod":"Vlamstaf","bone":"Bot","bucket":"Emmer","cactus":"Cactus","carrot":"Wortel","cauldron":"Ketel","chest":"Kist","chicken":"Rauwe kip","coal":"Steenkool","cobblestone":"Keisteen","cod":"Rauwe kabeljauw","copper_ingot":"Koperstaaf","dirt":"Aarde","egg":"Ei","ender_pearl":"Enderparel","farmland":"Akkerland","feather":"Veer","ghast_tear":"Ghasttraan","glass":"Glas","glass_bottle":"Glazen fles","glowstone_dust":"Gloeisteenstof","gold_ingot":"Goudstaaf","gold_nugget":"Goudklompje","gunpowder":"Buskruit","hopper":"Trechter","iron_ingot":"IJzerstaaf","kelp":"Kelp","lava":"Lava","lava_bucket":"Emmer lava","leather":"Leer","magma_cream":"Magmacrème","melon":"Meloen","melon_seeds":"Meloenzaden","melon_slice":"Meloenschijf","melon_stem":"Meloenstam","mud":"Modder","nether_wart":"Netherkruid","oak_fence":"Eikenhouten hek","oak_log":"Eikenstam","oak_planks":"Eikenhouten planken","oak_slab":"Eikenhouten plaat","observer":"Observeerder","piston":"Zuiger","pointed_dripstone":"Puntige druipsteen","poisonous_potato":"Giftige aardappel","poppy":"Klaproos","porkchop":"Rauw varkensvlees","potato":"Aardappel","prismarine_crystals":"Prismarienkristallen","prismarine_shard":"Prismarienscherf","pumpkin":"Pompoen","pumpkin_seeds":"Pompoenpitten","pumpkin_stem":"Pompoenstam","quartz":"Netherkwarts","redstone":"Redstonestof","rotten_flesh":"Bedorven vlees","sand":"Zand","shulker_shell":"Shulkerschelp","slime_ball":"Slijmbal","soul_sand":"Zielenzand","spider_eye":"Spinnenoog","stick":"Stok","string":"Draad","sugar":"Suiker","sugar_cane":"Suikerriet","water":"Water","water_bucket":"Emmer water","wheat":"Tarwe","wheat_seeds":"Tarwezaden","wither_skeleton_skull":"Witherskelettenschedel","mob_zombie":"Zombie","mob_skeleton":"Skelet","mob_spider":"Spin","mob_cave_spider":"Grottenspin","mob_creeper":"Creeper","mob_enderman":"Enderman","mob_blaze":"Vlam","mob_witch":"Heks","mob_zombified_piglin":"Zombiepiglin","mob_wither_skeleton":"Witherskelet","mob_husk":"Mummie","mob_drowned":"Drenkeling","mob_slime":"Slijmkubus","mob_magma_cube":"Magmakubus","mob_ghast":"Ghast","mob_hoglin":"Hoglin","mob_guardian":"Bewaker","mob_shulker":"Shulker","mob_chicken":"Kip","mob_cow":"Koe","mob_pig":"Varken","mob_iron_golem":"IJzergolem"},
+    en: {"amethyst_shard":"Amethyst Shard","arrow":"Arrow","bamboo":"Bamboo","barrel":"Barrel","beef":"Raw Beef","beetroot":"Beetroot","beetroot_seeds":"Beetroot Seeds","blaze_rod":"Blaze Rod","bone":"Bone","bucket":"Bucket","cactus":"Cactus","carrot":"Carrot","cauldron":"Cauldron","chest":"Chest","chicken":"Raw Chicken","coal":"Coal","cobblestone":"Cobblestone","cod":"Raw Cod","copper_ingot":"Copper Ingot","dirt":"Dirt","egg":"Egg","ender_pearl":"Ender Pearl","farmland":"Farmland","feather":"Feather","ghast_tear":"Ghast Tear","glass":"Glass","glass_bottle":"Glass Bottle","glowstone_dust":"Glowstone Dust","gold_ingot":"Gold Ingot","gold_nugget":"Gold Nugget","gunpowder":"Gunpowder","hopper":"Hopper","iron_ingot":"Iron Ingot","kelp":"Kelp","lava":"Lava","lava_bucket":"Lava Bucket","leather":"Leather","magma_cream":"Magma Cream","melon":"Melon","melon_seeds":"Melon Seeds","melon_slice":"Melon Slice","melon_stem":"Melon Stem","mud":"Mud","nether_wart":"Nether Wart","oak_fence":"Oak Fence","oak_log":"Oak Log","oak_planks":"Oak Planks","oak_slab":"Oak Slab","observer":"Observer","piston":"Piston","pointed_dripstone":"Pointed Dripstone","poisonous_potato":"Poisonous Potato","poppy":"Poppy","porkchop":"Raw Porkchop","potato":"Potato","prismarine_crystals":"Prismarine Crystals","prismarine_shard":"Prismarine Shard","pumpkin":"Pumpkin","pumpkin_seeds":"Pumpkin Seeds","pumpkin_stem":"Pumpkin Stem","quartz":"Nether Quartz","redstone":"Redstone Dust","rotten_flesh":"Rotten Flesh","sand":"Sand","shulker_shell":"Shulker Shell","slime_ball":"Slimeball","soul_sand":"Soul Sand","spider_eye":"Spider Eye","stick":"Stick","string":"String","sugar":"Sugar","sugar_cane":"Sugar Cane","water":"Water","water_bucket":"Water Bucket","wheat":"Wheat","wheat_seeds":"Wheat Seeds","wither_skeleton_skull":"Wither Skeleton Skull","mob_zombie":"Zombie","mob_skeleton":"Skeleton","mob_spider":"Spider","mob_cave_spider":"Cave Spider","mob_creeper":"Creeper","mob_enderman":"Enderman","mob_blaze":"Blaze","mob_witch":"Witch","mob_zombified_piglin":"Zombified Piglin","mob_wither_skeleton":"Wither Skeleton","mob_husk":"Husk","mob_drowned":"Drowned","mob_slime":"Slime","mob_magma_cube":"Magma Cube","mob_ghast":"Ghast","mob_hoglin":"Hoglin","mob_guardian":"Guardian","mob_shulker":"Shulker","mob_chicken":"Chicken","mob_cow":"Cow","mob_pig":"Pig","mob_iron_golem":"Iron Golem"},
+  },
+};
+</script>
+<script>
+'use strict';
+// The building plans, block by block. The material list, the growth speed and the drawing all come from these blocks.
+// x = across the farm, y = height, z = along the row. A block is { x, y, z, id, to, as }:
+// to = the side it points at, as = how it is counted in the material list if that differs (null = not counted).
+(() => {
+  const along = (n, f) => Array.from({ length: n }, (_, z) => f(z)).flat();
+  const b = (x, y, z, id, more = {}) => ({ x, y, z, id, ...more });
+  const water = (x, y, z) => b(x, y, z, 'water', { as: 'water_bucket' });
+
+  // Sugar cane and bamboo: glass in front, pistons at the second block, one observer that watches one plant at the third.
+  function pistonRow(plant) {
+    const tall = plant === 'bamboo' ? 6 : 3; // bamboo that is not watched can grow past the third block
+    return [
+      ...along(8, (z) => [
+        b(0, 0, z, 'cobblestone'),
+        ...Array.from({ length: tall }, (_, i) => b(0, i + 1, z, 'glass')),
+        b(1, -1, z, 'hopper', { to: '+z' }), b(1, 0, z, 'mud'), b(1, 1, z, plant), b(1, 2, z, plant, { as: null }),
+        ...(plant === 'sugar_cane' ? [b(2, -1, z, 'cobblestone'), water(2, 0, z), b(3, 0, z, 'cobblestone'), b(1, 4, z, 'glass')] : []),
+        b(2, 1, z, 'cobblestone'), b(2, 2, z, 'piston', { to: '-x' }),
+        z === 3 ? b(2, 3, z, 'observer', { to: '-x' }) : b(2, 3, z, 'cobblestone'),
+        ...Array.from({ length: tall - 3 }, (_, i) => b(2, i + 4, z, 'glass')),
+        b(3, 2, z, 'cobblestone'), b(3, 3, z, 'redstone'),
+      ]),
+      ...[-1, 8].flatMap((z) => [
+        ...Array.from({ length: tall }, (_, i) => b(1, i + 1, z, 'glass')),
+        ...(plant === 'sugar_cane' ? [b(2, 0, z, 'cobblestone')] : []),
+      ]),
+      b(1, -1, 8, 'barrel'),
+    ];
+  }
+  // Melon and pumpkin: an observer above every stem sees that it bends towards its fruit.
+  function stemRow(fruit) {
+    return [
+      ...along(8, (z) => [
+        b(0, 0, z, 'cobblestone'),
+        b(1, -1, z, 'cobblestone'), water(1, 0, z), b(1, 1, z, 'glass'),
+        b(2, -1, z, 'hopper', { to: '+x' }), b(2, 0, z, 'farmland', { as: 'dirt' }), b(2, 1, z, `${fruit}_stem`, { as: `${fruit}_seeds` }),
+        b(2, 2, z, 'observer', { to: '-y' }), b(2, 3, z, 'redstone'),
+        b(3, -1, z, 'hopper', { to: '+z' }), b(3, 0, z, 'mud'), ...(z % 3 === 1 ? [b(3, 1, z, fruit, { as: null })] : []),
+        b(3, 2, z, 'cobblestone'), b(3, 3, z, 'redstone'),
+        b(4, 1, z, 'piston', { to: '-x' }), b(4, 2, z, 'cobblestone'), b(4, 3, z, 'redstone'),
+      ]),
+      ...[-1, 8].flatMap((z) => [b(1, 0, z, 'cobblestone'), b(2, 1, z, 'glass'), b(3, 1, z, 'glass')]),
+      b(3, -1, 8, 'barrel'),
+    ];
+  }
+  // Cactus: a new block breaks at once, because a fence stands beside the place where it grows. Water takes it to the hoppers.
+  function cactusRow() {
+    return [
+      ...along(8, (z) => [
+        ...[-1, 3].map((x) => b(x, 0, z, 'cobblestone')), ...[-1, 3].map((x) => b(x, 1, z, 'glass')),
+        ...[0, 1, 2].map((x) => (z === 7 ? b(x, -1, z, 'hopper', { to: x === 0 ? '+x' : x === 2 ? '-x' : '+z' }) : b(x, -1, z, 'cobblestone'))),
+        ...[0, 1, 2].map((x) => (z % 2 && x === 1 ? b(x, 0, z, 'sand') : b(x, 0, z, 'water', { as: z ? null : 'water_bucket', flow: z }))),
+        ...(z % 2 ? [b(1, 1, z, 'cactus')] : []),
+        ...(z % 4 === 2 ? [b(1, 2, z, 'oak_fence')] : []),
+      ]),
+      ...[0, 1, 2].flatMap((x) => [b(x, 0, -1, 'cobblestone'), b(x, 1, -1, 'glass')]),
+      // No glass right behind the last cactus: a cactus breaks beside a solid block. A hopper there catches what falls.
+      ...[0, 2].flatMap((x) => [b(x, 0, 8, 'cobblestone'), b(x, 1, 8, 'glass')]), b(1, 0, 8, 'hopper', { to: '-y' }), b(1, 1, 9, 'glass'),
+      b(1, -1, 8, 'barrel'),
+    ];
+  }
+  // 9 x 9 field with water in the middle; with a second crop the rows alternate.
+  function field(crop, other) {
+    return along(9, (z) => along(9, (x) => {
+      if (x === 4 && z === 4) return water(x, 0, z);
+      const plant = other && x % 2 ? other : crop;
+      return [b(x, 0, z, 'farmland', { as: 'dirt' }), b(x, 1, z, plant, { as: SEED[plant] })];
+    }));
+  }
+  const wart = () => along(9, (z) => along(9, (x) => [b(x, 0, z, 'soul_sand'), b(x, 1, z, 'nether_wart')]));
+  function lavaRow() {
+    return [
+      ...along(8, (z) => [
+        b(1, 0, z, 'cauldron'), b(1, 2, z, 'pointed_dripstone'), b(1, 3, z, 'cobblestone'), b(1, 4, z, 'lava', { as: 'lava_bucket' }),
+        b(0, 4, z, 'cobblestone'), b(2, 4, z, 'cobblestone'),
+      ]),
+      b(1, 4, -1, 'cobblestone'), b(1, 4, 8, 'cobblestone'),
+    ];
+  }
+  const eggs = () => [
+    b(1, -1, 1, 'barrel'), b(1, 0, 1, 'hopper', { to: '-y' }), b(1, 1, 1, 'hen', { as: null }), b(1, 2, 1, 'glass'),
+    ...[[0, 1], [2, 1], [1, 0], [1, 2]].map(([x, z]) => b(x, 1, z, 'glass')),
+  ];
+  const SEED = { wheat: 'wheat_seeds', beetroot: 'beetroot_seeds', carrot: 'carrot', potato: 'potato' };
+  globalThis.Plans = { pistonRow, stemRow, cactusRow, field, wart, lavaRow, eggs, SEED };
+})();
+</script>
+<script>
+'use strict';
+// The calculation, without anything from the screen, so that test.js can run it.
+const Calc = (() => {
+  const HOUR = 72000; // game ticks in an hour, at 20 per second
+  // Every tick, each 16 x 16 x 16 section picks `speed` random blocks, so this is how often one block is picked per hour.
+  const picks = (speed) => HOUR * speed / 4096;
+
+  // ---- growth ----
+  // Points of one plant on farmland (CropBlock.getGrowthSpeed), read from the blocks of a plan.
+  function growthPoints(blocks, plant) {
+    const at = new Map(blocks.map((b) => [`${b.x},${b.y},${b.z}`, b.id]));
+    const id = (dx, dy, dz) => at.get(`${plant.x + dx},${plant.y + dy},${plant.z + dz}`);
+    const wet = (dx, dz) => blocks.some((b) => b.id === 'water' && Math.abs(b.x - plant.x - dx) <= 4 && Math.abs(b.z - plant.z - dz) <= 4 && (b.y === plant.y - 1 || b.y === plant.y));
+    let points = 1;
+    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+      if (id(dx, -1, dz) === 'farmland') points += (wet(dx, dz) ? 3 : 1) / (dx || dz ? 4 : 1);
+    }
+    const same = (dx, dz) => id(dx, 0, dz) === plant.id;
+    const rowX = same(-1, 0) || same(1, 0), rowZ = same(0, -1) || same(0, 1);
+    const corner = same(-1, -1) || same(1, -1) || same(-1, 1) || same(1, 1);
+    return (rowX && rowZ) || corner ? points / 2 : points;
+  }
+  const growthChance = (points) => 1 / (Math.floor(25 / points) + 1);
+
+  // Chance that at least `stages` steps have happened when `mean` were expected (Poisson).
+  function ripe(stages, mean) {
+    let term = Math.exp(-mean), less = 0;
+    for (let i = 0; i < stages; i++) { less += term; term *= mean / (i + 1); }
+    return Math.max(0, 1 - less);
+  }
+  // A plant that is looked at every `every` hours, picked when ripe and planted again: harvests per hour.
+  function harvests(stages, perHour, every) {
+    let visits = 0, waiting = 1;
+    for (let k = 1; waiting > 1e-9 && k < 200000; k++) { visits += waiting; waiting = 1 - ripe(stages, perHour * every * k); }
+    return 1 / (visits * every);
+  }
+  // Hours until `part` of the plants is ripe. groups: [number of plants, stages, steps per hour].
+  function timeUntil(groups, part) {
+    const all = groups.reduce((n, g) => n + g[0], 0);
+    const ready = (h) => groups.reduce((n, [plants, stages, perHour]) => n + plants * ripe(stages, perHour * h), 0) / all;
+    let low = 0, high = 1;
+    while (ready(high) < part) high *= 2;
+    for (let i = 0; i < 40; i++) { const mid = (low + high) / 2; if (ready(mid) < part) low = mid; else high = mid; }
+    return high;
+  }
+
+  // ---- sugar cane in a row with one observer ----
+  // The watched cane is cut when it is 3 high: 2 items per 32 picks. The others are cut at that moment too, ripe or not.
+  // Between two cuts another cane is picked N times, with N negative binomial (32, 1/2). State: how far the lowest block is (0 to 15).
+  function caneShare() {
+    const p = [];
+    for (let k = 0, c = 2 ** -32; k < 200; k++) { p.push(c); c *= (32 + k) / (k + 1) / 2; }
+    let state = Array(16).fill(1 / 16), items = 0;
+    for (let round = 0; round < 200; round++) {
+      const next = Array(16).fill(0);
+      items = 0;
+      state.forEach((s, a) => p.forEach((q, k) => { const g = a + k; if (g < 16) next[g] += s * q; else { next[0] += s * q; items += s * q * (g < 32 ? 1 : 2); } }));
+      const sum = next.reduce((x, y) => x + y, 0);
+      state = next.map((x) => x / sum);
+    }
+    return items / 2; // compared with the watched cane
+  }
+
+  // ---- drops ----
+  // Average number of one drop, as the game rounds it: a whole number from min to max, plus round(looting x 0..1), never below 0.
+  function average(d, looting, player) {
+    if (d.player && !player) return 0;
+    const chance = looting && d.first !== undefined ? d.first + d.perLevel * (looting - 1) : d.chance;
+    const extra = [[0, 1]];
+    if (looting && d.looting) {
+      extra.length = 0;
+      for (let e = 0; e <= looting; e++) extra.push([e, (e === 0 || e === looting ? 0.5 : 1) / looting]);
+    }
+    let mean = 0;
+    for (let n = d.min; n <= d.max; n++) for (const [e, q] of extra) mean += Math.max(0, n + e) * q / (d.max - d.min + 1);
+    return mean * d.share * Math.min(1, chance);
+  }
+  const loot = (mob, looting, player) => merge(Data.mobs[mob].map((d) => [d.item, average(d, looting, player)]));
+  // Fortune on seeds, carrots and potatoes: 3 tries plus one per level, each 0.5714286.
+  const cropExtra = (fortune) => (3 + fortune) * 0.5714286;
+  // Fortune on ores and amethyst: times 1 + max(0, whole number from -1 to level).
+  const oreFactor = (fortune) => { let sum = 0; for (let r = 0; r < fortune + 2; r++) sum += Math.max(0, r - 1) + 1; return sum / (fortune + 2); };
+  const melonSlices = (fortune) => { let sum = 0; for (let n = 3; n <= 7; n++) for (let f = 0; f <= fortune; f++) sum += Math.min(9, n + f); return sum / 5 / (fortune + 1); };
+
+  // ---- spawner and golems ----
+  // Four tries per round; if none succeeds the spawner tries again every tick. Then it waits 200 to 799 ticks.
+  function spawner(success) {
+    const none = (1 - success) ** 4;
+    return HOUR / (499.5 + 1 / (1 - none)) * 4 * success / (1 - none);
+  }
+  // Scared villagers try every 100 ticks, but not within 600 ticks of having seen a golem.
+  const golemTicks = (alive) => Math.ceil((600 + alive * 20) / 100) * 100;
+
+  // ---- farms ----
+  function merge(pairs) { const m = new Map(); for (const [k, v] of pairs) if (v > 0) m.set(k, (m.get(k) ?? 0) + v); return [...m]; }
+  const CROPS = ['wheat', 'carrot', 'potato', 'beetroot'];
+  const cropStages = (c) => (c === 'beetroot' ? 3 : 7);
+  const cropItems = (c, fortune) => ({
+    wheat: [['wheat', 1], ['wheat_seeds', cropExtra(fortune)]],
+    beetroot: [['beetroot', 1], ['beetroot_seeds', cropExtra(fortune)]],
+    carrot: [['carrot', 1 + cropExtra(fortune)]], // two carrots, one of which is planted again
+    potato: [['potato', 1 + cropExtra(fortune)], ['poisonous_potato', 0.02]],
+  })[c]; // for wheat and beetroot one seed is planted again as well
+
+  // Every farm: options it uses, its plan, and rate(o) = { items: [[id, per hour]], half, most } for one of it.
+  // o = { speed, every (minutes), beside, fortune, looting, player, mob, kills, success, alive, faces }
+  const times = (groups) => ({ half: timeUntil(groups, 0.5), most: timeUntil(groups, 0.95) });
+  const stagesRate = (n, stages, chance, o) => {
+    const perHour = picks(o.speed) * chance;
+    return { count: n * harvests(stages, perHour, o.every / 60), ...times([[n, stages, perHour]]) };
+  };
+  const FARMS = {
+    sugar_cane: { icon: 'sugar_cane', options: [], plan: () => Plans.pistonRow('sugar_cane'), plants: 8,
+      rate: (o) => ({ items: [['sugar_cane', picks(o.speed) / 16 * (1 + 7 * caneShare())]] }) },
+    bamboo: { icon: 'bamboo', options: [], plan: () => Plans.pistonRow('bamboo'), plants: 8,
+      rate: (o) => ({ items: [['bamboo', 8 * picks(o.speed) / 3]] }) },
+    cactus: { icon: 'cactus', options: [], plan: () => Plans.cactusRow(), plants: 4,
+      rate: (o) => ({ items: [['cactus', 4 * picks(o.speed) / 16]] }) },
+    ...Object.fromEntries(['melon', 'pumpkin'].map((fruit) => [fruit, { icon: fruit, options: [], plan: () => Plans.stemRow(fruit), plants: 8,
+      rate(o) {
+        const blocks = Plans.stemRow(fruit);
+        const fruits = blocks.filter((b) => b.id === `${fruit}_stem`).reduce((n, s) => n + picks(o.speed) * growthChance(growthPoints(blocks, s)) / 4, 0); // one of four sides is free
+        return { items: [fruit === 'melon' ? ['melon_slice', fruits * melonSlices(0)] : ['pumpkin', fruits]] };
+      } }])),
+    crops: { icon: 'wheat', options: ['crop', 'beside', 'every', 'fortune'], plan: (o) => Plans.field(o.crop, o.beside === o.crop ? '' : o.beside), plants: 80,
+      rate(o) {
+        const blocks = this.plan(o), groups = new Map(), items = [];
+        for (const b of blocks) if (CROPS.includes(b.id)) { const k = `${b.id} ${growthChance(growthPoints(blocks, b))}`; groups.set(k, (groups.get(k) ?? 0) + 1); }
+        const all = [...groups].map(([k, n]) => { const [crop, chance] = k.split(' '); return [crop, n, cropStages(crop), picks(o.speed) * chance * (crop === 'beetroot' ? 2 / 3 : 1)]; });
+        for (const [crop, n, stages, perHour] of all) for (const [i, per] of cropItems(crop, o.fortune)) items.push([i, per * n * harvests(stages, perHour, o.every / 60)]);
+        return { items: merge(items), ...times(all.map(([, ...g]) => g)) };
+      } },
+    nether_wart: { icon: 'nether_wart', options: ['every', 'fortune'], plan: () => Plans.wart(), plants: 81,
+      rate(o) { const r = stagesRate(81, 3, 0.1, o); return { ...r, items: [['nether_wart', r.count * (2 + o.fortune / 2)]] }; } }, // 2 to 4, one of which is planted again
+    kelp: { icon: 'kelp', options: [], plants: 1, rate: (o) => ({ items: [['kelp', picks(o.speed) * 0.14]] }) },
+    amethyst: { icon: 'amethyst_shard', options: ['faces', 'every', 'fortune'], plants: 1,
+      rate(o) { const r = stagesRate(o.faces, 4, 1 / 30, o); return { ...r, items: [['amethyst_shard', r.count * 4 * oreFactor(o.fortune)]] }; } },
+    lava: { icon: 'lava_bucket', options: ['every'], plan: () => Plans.lavaRow(), plants: 8,
+      rate(o) { const r = stagesRate(8, 1, 15 / 256, o); return { ...r, items: [['lava_bucket', r.count]] }; } },
+    eggs: { icon: 'egg', options: [], plan: () => Plans.eggs(), plants: 24, rate: () => ({ items: [['egg', 24 * HOUR / 9000]] }) },
+    iron: { icon: 'iron_ingot', options: ['alive'], plants: 1, rate(o) { const n = HOUR / golemTicks(o.alive); return { kills: n, items: loot('iron_golem', 0, false).map(([i, k]) => [i, k * n]).sort((a, b) => b[1] - a[1]) }; } },
+    spawner: { icon: 'spawner', options: ['spawnMob', 'success', 'looting', 'player'], plants: 1,
+      rate(o) { const n = spawner(o.success / 100); return { kills: n, items: loot(o.spawnMob, o.looting, o.player).map(([i, k]) => [i, k * n]) }; } },
+    mobs: { icon: 'bone', options: ['mob', 'kills', 'looting', 'player'], plants: 1,
+      rate: (o) => ({ kills: o.kills, items: loot(o.mob, o.looting, o.player).map(([i, k]) => [i, k * o.kills]) }) },
+  };
+  const SPAWNER_MOBS = ['zombie', 'skeleton', 'spider', 'cave_spider', 'blaze', 'magma_cube'];
+  const DEFAULTS = { farm: 'sugar_cane', goal: 'build', n: 1, want: 500, hours: 10, speed: 3, loss: 0, crop: 'wheat', beside: '', every: 60, fortune: 0, looting: 0, player: true, mob: 'creeper', spawnMob: 'skeleton', kills: 1000, success: 100, alive: 5, faces: 20 };
+
+  // ---- materials ----
+  function materials(blocks, n) {
+    const m = new Map();
+    for (const b of blocks) { const id = b.as === undefined ? b.id : b.as; if (id) m.set(id, (m.get(id) ?? 0) + n); }
+    return m;
+  }
+  // Back to what you gather, with whole crafting rounds. Buckets of water and lava become empty buckets.
+  function raw(needs) {
+    const m = new Map(), add = (k, v) => m.set(k, (m.get(k) ?? 0) + v);
+    for (const [k, v] of needs) if (/^(water|lava)_bucket$/.test(k)) add('bucket', k === 'water_bucket' ? Math.min(v, 2) : 1); else add(k, v);
+    // An ingredient comes after everything that uses it.
+    for (const id of ['hopper', 'chest', 'barrel', 'observer', 'piston', 'cauldron', 'bucket', 'oak_fence', 'oak_slab', 'stick', 'oak_planks', 'glass']) {
+      if (!m.has(id)) continue;
+      const [made, from] = Data.recipes[id], rounds = Math.ceil(m.get(id) / made);
+      m.delete(id);
+      for (const [k, v] of Object.entries(from)) add(k, v * rounds);
+    }
+    return m;
+  }
+  const STACK = { egg: 16, ender_pearl: 16, lava_bucket: 1, water_bucket: 1, bucket: 16 };
+  const stackSize = (id) => STACK[id] ?? 64;
+
+  // ---- everything together ----
+  function run(o) {
+    const farm = FARMS[o.farm], one = farm.rate(o), keep = 1 - o.loss / 100;
+    const each = one.items.map(([i, r]) => [i, r * keep]);
+    const target = o.goal === 'rate' ? o.want : o.want / o.hours; // items per hour that are needed
+    const n = o.goal === 'build' ? o.n : each[0]?.[1] > 0 ? Math.max(1, Math.ceil(target / each[0][1] - 1e-9)) : 1;
+    const items = each.map(([i, r]) => [i, r * n]);
+    const blocks = farm.plan?.(o) ?? null, needs = blocks && materials(blocks, n);
+    const stacks = items.reduce((s, [i, r]) => s + r / stackSize(i), 0);
+    return { n, items, each, blocks, needs, half: one.half, most: one.most, kills: one.kills && one.kills * n, plants: farm.plants * n, chestHours: stacks ? 54 / stacks : null, share: o.farm === 'sugar_cane' ? caneShare() : null };
+  }
+  return { picks, growthPoints, growthChance, ripe, harvests, timeUntil, caneShare, average, loot, cropExtra, oreFactor, melonSlices, spawner, golemTicks, materials, raw, stackSize, run, FARMS, CROPS, SPAWNER_MOBS, DEFAULTS };
+})();
+globalThis.Calc = Calc;
+</script>
+<script>
+'use strict';
+// Draws a plan at an angle on a canvas. Every block is made of boxes with small textures of our own; nothing comes from the game.
+const Draw = (() => {
+  // ---- textures: 8 x 8 pixels, one colour with some variation and optional marks ----
+  const TEX = {
+    cobblestone: ['#8b8f94', 14, 'stones'], glass: ['#dff3fb', 0], mud: ['#4a4147', 6], dirt: ['#8a5f3c', 9], farmland: ['#5d3b22', 6, 'rows'], sand: ['#e3d5a0', 5], soul_sand: ['#5a4436', 10, 'stones'],
+    water: ['#3f78d8', 7], lava: ['#f07a1c', 18], cane: ['#8fcf6a', 7, 'joint'], bamboo: ['#6da32a', 6, 'joint'], cactus: ['#4f8a34', 6, 'ribs'], kelp: ['#4c8a35', 9],
+    stem: ['#9c9a3a', 5], leaf: ['#6fae3a', 9], wheat: ['#d9b84a', 9], carrot: ['#ee8a24', 6], potato: ['#cfa65a', 6], beet: ['#a33246', 6], wart: ['#a02a30', 9],
+    melon: ['#6f9f2d', 6, 'ribs'], pumpkin: ['#e08a24', 6, 'ribs'], hopper: ['#4b4e55', 4], iron: ['#dcdcdc', 4], cauldron: ['#3d4046', 5],
+    piston: ['#8b8f94', 8, 'stones'], pistonFace: ['#b98f56', 5, 'planks'], observer: ['#6d7076', 6, 'planks'], observerFace: ['#55585e', 5, 'eyes'], observerBack: ['#6d7076', 5, 'dot'],
+    redstone: ['#d42a1e', 12], barrel: ['#8a6338', 7, 'planks'], barrelTop: ['#a97c48', 7, 'ring'], wood: ['#a98250', 5, 'planks'], dripstone: ['#8d6c58', 9],
+    white: ['#f4f4f0', 3], red: ['#d23c2a', 3], beak: ['#eda63a', 3], amethyst: ['#7d57b8', 14], shard: ['#c39bf0', 10], cage: ['#24303c', 6, 'cage'], bone: ['#eae6d2', 5],
+  };
+  // Things that are not a block get a small tile in their own colour.
+  const ITEMS = { melon_slice: '#d8453a', arrow: '#b9b4a6', gunpowder: '#77777a', rotten_flesh: '#9b5a3a', string: '#e8e8e4', spider_eye: '#8f1f33', ender_pearl: '#1f6f63', blaze_rod: '#f0b32c', glowstone_dust: '#f2cf5c', sugar: '#f3f3f6', glass_bottle: '#b9dbe8', stick: '#8b6437',
+    gold_nugget: '#f6cf3f', gold_ingot: '#f6cf3f', copper_ingot: '#d07a50', coal: '#2c2c30', wither_skeleton_skull: '#33353a', slime_ball: '#74c05c', magma_cream: '#d98a3a', ghast_tear: '#d6ecea', porkchop: '#ee9a94', leather: '#a5603a', prismarine_shard: '#5fa79a', prismarine_crystals: '#bfe3d6', cod: '#b59a7c',
+    shulker_shell: '#97679a', feather: '#f2f2f2', chicken: '#efc0a8', beef: '#c23b34', poppy: '#d92f25', poisonous_potato: '#9fb04c' };
+  for (const [id, colour] of Object.entries(ITEMS)) TEX[id] = [colour, 8];
+  const hash = (n) => { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d); n = Math.imul(n ^ (n >>> 12), 0x297a2d39); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
+  const cache = new Map();
+  function texture(name, light) {
+    const key = `${name} ${light}`;
+    if (cache.has(key)) return cache.get(key);
+    const [colour, vary, mark] = TEX[name], c = Object.assign(document.createElement('canvas'), { width: 8, height: 8 }), g = c.getContext('2d');
+    const rgb = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+    let seed = 7; for (const ch of name) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      let add = (hash(seed + x * 71 + y * 1013) - 0.5) * 2 * vary, own = null;
+      if (mark === 'stones' && ((y % 4 === 3) || (x + (y >> 2) * 2) % 4 === 3)) add -= 22;
+      if (mark === 'planks' && y % 4 === 3) add -= 28;
+      if (mark === 'rows' && y % 4 === 1) add -= 16;
+      if (mark === 'ribs' && x % 3 === 1) add -= 26;
+      if (mark === 'joint' && y === 7) add -= 45;
+      if (mark === 'ring') { if (x === 0 || y === 0 || x === 7 || y === 7) add -= 40; }
+      if (mark === 'eyes' && ((y === 2 && (x === 1 || x === 2 || x === 5 || x === 6)) || (y === 5 && x > 1 && x < 6))) add -= 55;
+      if (mark === 'dot' && x > 2 && x < 5 && y > 2 && y < 5) own = [214, 42, 30];
+      if (mark === 'cage' && (x % 3 === 1 && y % 3 === 1)) own = [96, 120, 140];
+      g.fillStyle = `rgb(${(own ?? rgb).map((v) => Math.max(0, Math.min(255, Math.round((v + (own ? 0 : add)) * light)))).join(' ')})`;
+      g.fillRect(x, y, 1, 1);
+    }
+    cache.set(key, c);
+    return c;
+  }
+
+  // ---- shapes: boxes [x0, y0, z0, x1, y1, z1, texture, { side: other texture }, alpha] ----
+  const cube = (t, faces) => [[0, 0, 0, 1, 1, 1, t, faces]];
+  const rods = (t, h, spots, w = 0.12) => spots.map(([x, z]) => [x - w / 2, 0, z - w / 2, x + w / 2, h, z + w / 2, t]);
+  const four = [[0.25, 0.25], [0.7, 0.35], [0.35, 0.72], [0.75, 0.78]];
+  const opposite = (d) => (d[0] === '+' ? '-' : '+') + d[1];
+  const SHAPE = {
+    glass: () => [[0, 0, 0, 1, 1, 1, 'glass', null, 0.2]],
+    mud: () => [[0, 0, 0, 1, 0.9, 1, 'mud']], farmland: () => [[0, 0, 0, 1, 0.94, 1, 'dirt', { '+y': 'farmland' }]], soul_sand: () => [[0, 0, 0, 1, 0.9, 1, 'soul_sand']],
+    water: (b) => [[0, 0, 0, 1, 0.88 - (b.flow ?? 0) * 0.07, 1, 'water', null, 0.8]], lava: () => [[0, 0, 0, 1, 0.88, 1, 'lava']],
+    sugar_cane: () => rods('cane', 1, [[0.28, 0.35], [0.68, 0.28], [0.55, 0.72]], 0.16), bamboo: () => rods('bamboo', 1, [[0.5, 0.5]], 0.24),
+    cactus: () => [[0.06, 0, 0.06, 0.94, 1, 0.94, 'cactus']], kelp: () => rods('kelp', 1, [[0.5, 0.5]], 0.3),
+    wheat: () => rods('wheat', 0.8, four), carrot: () => rods('leaf', 0.45, four), potato: () => rods('leaf', 0.5, four, 0.16),
+    beetroot: () => [...rods('beet', 0.15, four, 0.22), ...rods('leaf', 0.5, four, 0.1)], nether_wart: () => rods('wart', 0.6, four, 0.2),
+    melon_stem: () => rods('stem', 0.7, [[0.5, 0.5]], 0.14), pumpkin_stem: () => rods('stem', 0.7, [[0.5, 0.5]], 0.14),
+    melon: () => cube('melon'), pumpkin: () => cube('pumpkin'),
+    hopper: (b) => { const [s, a] = b.to ?? '-y', m = { x: [0.35, 0.65], z: [0.35, 0.65] }; if (a !== 'y') m[a] = s === '+' ? [0.65, 1] : [0, 0.35];
+      return [[m.x[0], a === 'y' ? 0 : 0.25, m.z[0], m.x[1], 0.45, m.z[1], 'hopper'], [0.22, 0.25, 0.22, 0.78, 0.62, 0.78, 'hopper'], [0, 0.62, 0, 1, 1, 1, 'hopper']]; },
+    piston: (b) => cube('piston', { [b.to ?? '+z']: 'pistonFace' }), observer: (b) => cube('observer', { [b.to ?? '+z']: 'observerFace', [opposite(b.to ?? '+z')]: 'observerBack' }),
+    redstone: () => [[0, 0, 0.36, 1, 0.07, 0.64, 'redstone'], [0.36, 0, 0, 0.64, 0.07, 1, 'redstone']],
+    barrel: () => cube('barrel', { '+y': 'barrelTop' }), oak_fence: () => [[0.36, 0, 0.36, 0.64, 1, 0.64, 'wood']],
+    cauldron: () => [[0.05, 0, 0.05, 0.95, 0.9, 0.95, 'cauldron', { '+y': 'lava' }]],
+    pointed_dripstone: () => [[0.44, 0.05, 0.44, 0.56, 0.35, 0.56, 'dripstone'], [0.38, 0.35, 0.38, 0.62, 0.7, 0.62, 'dripstone'], [0.3, 0.7, 0.3, 0.7, 1, 0.7, 'dripstone']],
+    hen: () => [[0.25, 0.25, 0.3, 0.8, 0.65, 0.7, 'white'], [0.12, 0.5, 0.36, 0.36, 0.95, 0.64, 'white'], [0, 0.66, 0.42, 0.12, 0.78, 0.58, 'beak'], [0.4, 0, 0.36, 0.5, 0.25, 0.46, 'beak'], [0.4, 0, 0.56, 0.5, 0.25, 0.66, 'beak']],
+    egg: () => [[0.32, 0.1, 0.32, 0.68, 0.75, 0.68, 'bone']], iron_ingot: () => cube('iron'), iron: () => cube('iron'), arm: () => [[0.2, 0, 0.2, 0.8, 1, 0.8, 'iron']],
+    amethyst: () => cube('amethyst'), amethyst_shard: () => [[0, 0, 0, 1, 0.5, 1, 'amethyst'], ...rods('shard', 1.1, four, 0.2)],
+    shard: () => rods('shard', 0.7, four, 0.2), spawner: () => cube('cage'), bone: () => [[0.35, 0, 0.35, 0.65, 1, 0.65, 'bone'], [0.15, 0.8, 0.35, 0.85, 1, 0.65, 'bone'], [0.15, 0, 0.35, 0.85, 0.2, 0.65, 'bone']],
+    lava_bucket: () => [[0.15, 0, 0.15, 0.85, 0.8, 0.85, 'iron', { '+y': 'lava' }]], water_bucket: () => [[0.15, 0, 0.15, 0.85, 0.8, 0.85, 'iron', { '+y': 'water' }]], bucket: () => [[0.15, 0, 0.15, 0.85, 0.8, 0.85, 'iron', { '+y': 'cauldron' }]],
+    tank: () => [[0, 0, 0, 1, 1, 1, 'water', null, 0.35]],
+    oak_log: () => cube('barrel', { '+y': 'barrelTop' }), quartz: () => [[0.2, 0, 0.2, 0.8, 0.5, 0.8, 'white']],
+  };
+  const shape = (b) => (SHAPE[b.id] ? SHAPE[b.id](b) : ITEMS[b.id] ? [[0.12, 0, 0.12, 0.88, 0.4, 0.88, b.id]] : TEX[b.id] ? cube(b.id) : /seeds$/.test(b.id) ? rods('leaf', 0.25, four, 0.2) : cube('cobblestone'));
+
+  // Quarter turns around the middle of the plan. The camera looks from +x, +z after turning.
+  const TURN = [(x, z) => [x, z], (x, z) => [z, -x], (x, z) => [-x, -z], (x, z) => [-z, x]];
+  const X = 0.866, Y = 0.5;
+  // Which side of the block is seen left (+z after turning) and right (+x after turning).
+  const SEEN = [['+z', '+x'], ['-x', '+z'], ['-z', '-x'], ['+x', '-z']];
+
+  function paint(canvas, blocks, { turn = 0, layer = Infinity, scale = null, pad = 6 } = {}) {
+    const cells = blocks.map((b) => {
+      const p = [TURN[turn](b.x, b.z), TURN[turn](b.x + 1, b.z + 1)];
+      return { b, x: Math.min(p[0][0], p[1][0]), z: Math.min(p[0][1], p[1][1]) };
+    });
+    const sx = (x, z) => (x - z) * X, sy = (x, y, z) => (x + z) * Y - y;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const { b, x, z } of cells) { // all layers count, so that the picture stays in place when a layer is taken off
+      x0 = Math.min(x0, sx(x, z + 1)); x1 = Math.max(x1, sx(x + 1, z)); y0 = Math.min(y0, sy(x, b.y + 1, z)); y1 = Math.max(y1, sy(x + 1, b.y, z + 1));
+    }
+    const ratio = globalThis.devicePixelRatio || 1, w = canvas.clientWidth || canvas.width, h = canvas.clientHeight || canvas.height;
+    canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+    const s = Math.min((w - pad * 2) / (x1 - x0), (h - pad * 2) / (y1 - y0), scale ?? 64) * ratio;
+    const ox = canvas.width / 2 - (x0 + x1) / 2 * s, oy = canvas.height / 2 - (y0 + y1) / 2 * s;
+    const g = canvas.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const [left, right] = SEEN[turn];
+    // One face: `at` is the corner where the texture starts, u and v are its sides on the screen, in units.
+    const face = (tex, light, at, u, v, part, alpha) => {
+      g.setTransform(u[0] * s / 8, u[1] * s / 8, v[0] * s / 8, v[1] * s / 8, ox + at[0] * s, oy + at[1] * s);
+      g.globalAlpha = alpha;
+      const [a, b, c, d] = part.map((n) => n * 8), grow = alpha < 1 ? 0 : 0.06; // a hair larger, so that no seams show
+      g.drawImage(texture(tex, light), Math.min(7, a), Math.min(7, b), Math.max(0.5, c - a), Math.max(0.5, d - b), a - grow, b - grow, c - a + grow * 2, d - b + grow * 2);
+      if (alpha === 0.2) { g.globalAlpha = 0.7; g.strokeStyle = '#fff'; g.lineWidth = 0.35; g.strokeRect(a, b, c - a, d - b); }
+    };
+    const solid = new Set(cells.filter(({ b }) => b.y <= layer && !SHAPE[b.id]).map(({ b, x, z }) => `${x},${b.y},${z}`));
+    const same = new Set(cells.filter(({ b }) => b.y <= layer).map(({ b, x, z }) => `${b.id},${x},${b.y},${z}`));
+    cells.filter(({ b }) => b.y <= layer).sort((p, q) => (p.x + p.z + p.b.y) - (q.x + q.z + q.b.y) || p.b.y - q.b.y).forEach(({ b, x, z }) => {
+      const covered = (dx, dy, dz) => solid.has(`${x + dx},${b.y + dy},${z + dz}`) || (/glass|water|tank/.test(b.id) && same.has(`${b.id},${x + dx},${b.y + dy},${z + dz}`));
+      const boxes = shape(b).map(([ax, ay, az, bx, by, bz, t, faces, alpha = 1]) => {
+        // turn the box inside its block
+        const [p, q] = [TURN[turn](ax - 0.5, az - 0.5), TURN[turn](bx - 0.5, bz - 0.5)];
+        return { x: [Math.min(p[0], q[0]) + 0.5, Math.max(p[0], q[0]) + 0.5], z: [Math.min(p[1], q[1]) + 0.5, Math.max(p[1], q[1]) + 0.5], y: [ay, by], t, faces, alpha };
+      }).sort((p, q) => (p.x[0] + p.z[0] + p.y[0] * 2) - (q.x[0] + q.z[0] + q.y[0] * 2));
+      for (const { x: xs, y: ys, z: zs, t, faces, alpha } of boxes) {
+        const corner = [sx(x, z), sy(x, b.y, z)], along = [X, Y], back = [-X, Y];
+        if (ys[1] < 1 || !covered(0, 1, 0)) face(faces?.['+y'] ?? t, 1, [corner[0], corner[1] - ys[1]], along, back, [xs[0], zs[0], xs[1], zs[1]], alpha);
+        if (zs[1] < 1 || !covered(0, 0, 1)) face(faces?.[left] ?? t, 0.8, [corner[0] - zs[1] * X, corner[1] + zs[1] * Y - 1], along, [0, 1], [xs[0], 1 - ys[1], xs[1], 1 - ys[0]], alpha);
+        if (xs[1] < 1 || !covered(1, 0, 0)) face(faces?.[right] ?? t, 0.62, [corner[0] + xs[1] * X - X, corner[1] + xs[1] * Y + Y - 1], [X, -Y], [0, 1], [1 - zs[1], 1 - ys[1], 1 - zs[0], 1 - ys[0]], alpha);
+      }
+    });
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // Pictures for farms without a building plan.
+  const b = (x, y, z, id) => ({ x, y, z, id });
+  const SCENES = {
+    kelp: [0, 1, 2].flatMap((x) => [0, 1, 2].flatMap((z) => [b(x, 0, z, 'sand'), ...[1, 2, 3, 4].map((y) => b(x, y, z, x === 1 && z === 1 ? 'kelp' : 'tank'))])),
+    amethyst: [b(1, 0, 1, 'amethyst'), b(1, 1, 1, 'shard'), b(0, 0, 1, 'amethyst'), b(1, 0, 0, 'amethyst'), b(0, 0, 0, 'amethyst'), b(0, 1, 0, 'amethyst'), b(0, 2, 0, 'shard'), b(1, 1, 0, 'shard')],
+    iron: [...[0, 1, 2, 3, 4].flatMap((x) => [0, 1, 2].map((z) => b(x, 0, z, 'cobblestone'))), b(2, 1, 1, 'arm'), b(2, 2, 1, 'iron'), b(1, 2, 1, 'arm'), b(3, 2, 1, 'arm'), b(2, 3, 1, 'arm')],
+    spawner: [...[0, 1, 2, 3, 4].flatMap((x) => [0, 1, 2, 3, 4].map((z) => b(x, 0, z, 'cobblestone'))), b(2, 1, 2, 'spawner'), b(4, 1, 0, 'cobblestone'), b(0, 1, 4, 'cobblestone')],
+    mobs: [...[0, 1, 2, 3].flatMap((x) => [0, 1, 2, 3].map((z) => b(x, 0, z, (x === 1 || x === 2) && (z === 1 || z === 2) ? 'hopper' : 'cobblestone'))), b(1, 1, 1, 'bone'), b(2, 1, 2, 'bone'), ...[1, 2].flatMap((y) => [[3, 3], [3, 2], [3, 1], [2, 3], [1, 3]].map(([x, z]) => b(x, y, z, 'cobblestone'))), b(0, 1, 3, 'barrel')],
+  };
+  const known = (id) => id in SHAPE || id in TEX || /seeds$/.test(id);
+  return { paint, SCENES, known };
+})();
+globalThis.Draw = Draw;
+</script>
+<script>
+'use strict';
+// Both languages need the same keys; test.js checks that. Names of items and mobs come from the game itself (data.js).
+globalThis.TEXT = {
+  nl: {
+    app: 'Minecraft-farmrekenaar', reset: 'Opnieuw beginnen', farms: 'Kies een farm', turn: 'Draai', goal: 'Wat wil je weten?', settings: 'Instellingen',
+    farm_sugar_cane: 'Suikerriet', farm_bamboo: 'Bamboe', farm_cactus: 'Cactus', farm_melon: 'Meloen', farm_pumpkin: 'Pompoen', farm_crops: 'Akker', farm_nether_wart: 'Netherkruid', farm_kelp: 'Kelp', farm_amethyst: 'Amethist', farm_lava: 'Lava', farm_eggs: 'Eieren', farm_iron: 'IJzer', farm_spawner: 'Monsterkooi', farm_mobs: 'Elke mobfarm',
+    goal_build: 'Wat levert mijn farm op?', goal_rate: 'Hoe groot voor een aantal per uur?', goal_total: 'Hoe groot voor een voorraad?',
+    n: 'Aantal', want_rate: 'Gewenst per uur', want_total: 'Gewenste voorraad', hours: 'Uren spelen',
+    speed: 'random_tick_speed', speedHint: 'standaard 3', loss: 'Verlies (%)', lossHint: 'wat de vaten niet haalt',
+    crop: 'Gewas', beside: 'Om en om met', none: 'niets', every: 'Oogst elke (min)', fortune: 'Fortune', looting: 'Looting', player: 'Gedood door een speler', mob: 'Mob', spawnMob: 'Mob', kills: 'Kills per uur', success: 'Pogingen gelukt (%)', alive: 'Golem leeft nog (s)', faces: 'Vrije kanten',
+    killsHint: 'zelf meten', successHint: '100 = ruimte altijd vrij', facesHint: 'aan alle knopblokken samen',
+    unit_sugar_cane: ['rij van 8', 'rijen van 8'], unit_bamboo: ['rij van 8', 'rijen van 8'], unit_cactus: ['rij van 4', 'rijen van 4'], unit_melon: ['rij van 8', 'rijen van 8'], unit_pumpkin: ['rij van 8', 'rijen van 8'], unit_crops: ['akker van 9 × 9', 'akkers van 9 × 9'], unit_nether_wart: ['veld van 9 × 9', 'velden van 9 × 9'], unit_kelp: ['plant', 'planten'], unit_amethyst: ['geode', 'geodes'], unit_lava: ['rij van 8 ketels', 'rijen van 8 ketels'], unit_eggs: ['hok met 24 kippen', 'hokken met 24 kippen'], unit_iron: ['groep dorpelingen', 'groepen dorpelingen'], unit_spawner: ['kooi', 'kooien'], unit_mobs: ['farm', 'farms'],
+    answer: '{item} per uur', build: 'met {n} {unit}', buildNeed: 'Bouw daarvoor {n} {unit}.',
+    layer: 'Lagen: {n} van {all}', view: 'Bouwtekening van {farm}, {n} lagen hoog. De blokken staan bij Materialen.', scene: 'Sfeerbeeld van {farm}, geen bouwtekening.',
+    caption: 'Dit is één {unit}. Haal lagen weg om binnenin te kijken.', captionNone: 'Geen bouwtekening: de vorm van deze farm hangt af van je ontwerp.',
+    output: 'Opbrengst', item: 'Voorwerp', perOne: 'Per {unit}, per uur', perHour: 'Alles samen, per uur', inHours: 'In {h} uur', stacks: 'Stapels in die tijd',
+    materials: 'Materialen', raw: 'Terugrekenen naar grondstoffen', save: 'Lijst opslaan', matText: 'Voor {n} {unit}, geteld uit de bouwtekening. Elke rij staat op zichzelf; laat er een blok tussen, zodat redstone en water niet doorlopen.', matSingle: 'Voor {n} {unit}, geteld uit de bouwtekening.', matNone: 'Voor deze farm is er geen lijst, omdat er te veel verschillende ontwerpen zijn. De opbrengst klopt wel voor elk ontwerp dat aan de uitleg hieronder voldoet.',
+    stack: '{s} × {size}', stackRest: '{s} × {size} + {r}', loose: 'minder dan een stapel', matItem: 'Materiaal', matCount: 'Aantal', matStacks: 'Stapels', outFile: 'farm-materialen.csv',
+    note_chest: 'Een dubbele kist (54 stapels) is vol na {h} uur.', note_hopper: 'Eén trechterlijn verwerkt 9.000 voorwerpen per uur; je hebt er minstens {n} nodig.', note_ripe: 'Zonder oogst is de helft rijp na {half} minuten en 95% na {most} minuten.',
+    note_cane: 'De observeerder kijkt naar één plant. De andere zeven worden tegelijk afgebroken, ook als ze nog groeien, en halen daardoor {p}% van die ene plant.',
+    note_kills: '{n} kills per uur.', note_upper: 'Dit is het maximum. Wachtende mobs en bezette plekken verlagen het.', note_buckets: 'Emmers water kun je hergebruiken: met twee waterbronnen naast elkaar vul je ze steeds opnieuw.', note_solid: 'Keisteen staat voor elk stevig, ondoorzichtig blok.', note_seeds: 'Wat je nodig hebt om opnieuw te planten, is al van de opbrengst af.', note_fence: 'Zet de hekken eerst tegen een hulpblok, dat je daarna weghaalt.', note_lavaBuckets: 'Voor elke lading lava heb je ook een lege emmer nodig. Eén emmer lava smelt 100 voorwerpen.', note_hens: 'Meer dan 24 kippen in één blok gaan dood door gedrang (max_entity_cramming = 24).', note_loss: 'Afgebroken cactus kan op een cactus vallen en verdwijnen. Vul bij Verlies in wat je zelf meet.', note_mud: 'Een trechter zuigt voorwerpen door modder en akkerland heen, omdat die blokken iets lager zijn.', note_slime: 'Tel alleen de kleinste slijmkubussen; alleen die laten slijmballen vallen.', note_magma: 'Alleen grotere magmakubussen laten magmacrème vallen. Tel de kleinste niet mee; bij een monsterkooi valt het dus lager uit.',
+    how: 'Hoe dit is berekend', sources: 'Bronnen',
+    howGrow: 'Het spel kiest elke tick {speed} willekeurige blokken per stuk van 16 × 16 × 16. Eén blok is dus gemiddeld {picks} keer per uur aan de beurt.',
+    how_sugar_cane: 'Suikerriet groeit één blok na 16 beurten. De rij wordt geoogst zodra de bekeken plant 3 hoog is.', how_bamboo: 'Bamboe groeit bij 1 op de 3 beurten. De plant boven de zuiger gaat nooit verloren, dus alle groei telt mee. Er is lichtniveau 9 nodig.', how_cactus: 'Een cactus groeit één blok na 16 beurten. Door het hek naast de groeiplek breekt het nieuwe blok meteen, en komen er geen cactusbloemen.', how_melon: 'De stam gebruikt dezelfde groeikans als tarwe, berekend uit de vochtige akker eromheen. Daarna kiest hij één van de vier kanten; hier is één kant vrij. Een meloen geeft 3 tot 7 schijven.', how_pumpkin: 'De stam gebruikt dezelfde groeikans als tarwe, berekend uit de vochtige akker eromheen. Daarna kiest hij één van de vier kanten; hier is één kant vrij.',
+    how_crops: 'De groeikans per beurt is 1 / (afgerond naar beneden(25 / punten) + 1). De punten zijn per plant geteld uit de tekening: vochtige akker eromheen telt mee, hetzelfde gewas in beide richtingen of schuin halveert ze. Om en om planten gaat daarom sneller. Biet slaat 1 op de 3 beurten over. Je oogst alleen rijpe planten.', how_nether_wart: 'Netherkruid groeit bij 1 op de 10 beurten en is na 3 stappen rijp. Je oogst alleen rijpe planten.', how_kelp: 'Kelp groeit bij 14% van de beurten. Dit geldt voor een farm die de plant oogst voordat hij niet verder groeit.',
+    how_amethyst: 'Een knopblok groeit bij 1 op de 5 beurten, aan één willekeurige van zijn 6 kanten. Na 4 stappen is een kant een volle cluster: 4 scherven met een houweel. Zuigers geven er 2, dus dan de helft.', how_lava: 'Een beurt van de druipsteen vult de lege ketel met een kans van 15 op 256. Een volle ketel wacht tot je hem leegt; vaker legen geeft dus meer.', how_eggs: 'Een kip legt om de 6.000 tot 12.000 ticks een ei, gemiddeld om de 7,5 minuut.', how_iron: 'Drie bange dorpelingen proberen elke 5 seconden een golem te roepen, maar pas 30 seconden nadat ze er een zagen. Een golem die langer leeft, kost dus tijd. Een golem laat 3 tot 5 staven vallen. De dorpelingen moeten wel elke dag slapen.',
+    how_spawner: 'Een monsterkooi doet 4 pogingen per ronde en wacht dan 200 tot 799 ticks. Je moet binnen 16 blokken staan.', how_mobs: 'Tel zelf hoeveel mobs je farm per uur doodt. De opbrengst is het gemiddelde uit de buittabellen van het spel, afgerond zoals het spel dat doet.',
+    src_data: 'Buittabellen en recepten van Minecraft {v}', src_code: 'Groeicode van Minecraft {v}, zichtbaar in de wijzigingen van Paper', src_wiki: 'Minecraft Wiki: {page}',
+    networkSealed: 'De berekening werkt zonder internet. Je instellingen blijven in deze browser.',
+    legal: 'Geen officieel Minecraft-product. Niet goedgekeurd door of verbonden met Mojang of Microsoft.',
+    limits: ['De cijfers gelden voor Minecraft: Java Edition 26.4.1. Bedrock Edition groeit anders en staat er niet in.', 'Alle opbrengsten zijn gemiddelden. In een uur kan het flink hoger of lager uitvallen, vooral bij kleine farms.', 'De farm werkt alleen als het gebied geladen is en binnen de simulatieafstand ligt.', 'De bouwtekeningen zijn nagerekend op de spelregels, maar niet in het spel zelf gebouwd. Bouw eerst één rij en probeer die uit.', 'Servers met Paper of Spigot kunnen groei, trechters en monsterkooien anders hebben ingesteld.'],
+  },
+  en: {
+    app: 'Minecraft farm calculator', reset: 'Start over', farms: 'Choose a farm', turn: 'Turn', goal: 'What do you want to know?', settings: 'Settings',
+    farm_sugar_cane: 'Sugar cane', farm_bamboo: 'Bamboo', farm_cactus: 'Cactus', farm_melon: 'Melon', farm_pumpkin: 'Pumpkin', farm_crops: 'Crop field', farm_nether_wart: 'Nether wart', farm_kelp: 'Kelp', farm_amethyst: 'Amethyst', farm_lava: 'Lava', farm_eggs: 'Eggs', farm_iron: 'Iron', farm_spawner: 'Monster spawner', farm_mobs: 'Any mob farm',
+    goal_build: 'What does my farm produce?', goal_rate: 'How big for an amount per hour?', goal_total: 'How big for a stockpile?',
+    n: 'Number', want_rate: 'Wanted per hour', want_total: 'Wanted stockpile', hours: 'Hours of play',
+    speed: 'random_tick_speed', speedHint: 'default 3', loss: 'Loss (%)', lossHint: 'what misses the barrels',
+    crop: 'Crop', beside: 'Alternating with', none: 'nothing', every: 'Harvest every (min)', fortune: 'Fortune', looting: 'Looting', player: 'Killed by a player', mob: 'Mob', spawnMob: 'Mob', kills: 'Kills per hour', success: 'Attempts that work (%)', alive: 'Golem lives (s)', faces: 'Free sides',
+    killsHint: 'measure it yourself', successHint: '100 = room always free', facesHint: 'of all budding blocks together',
+    unit_sugar_cane: ['row of 8', 'rows of 8'], unit_bamboo: ['row of 8', 'rows of 8'], unit_cactus: ['row of 4', 'rows of 4'], unit_melon: ['row of 8', 'rows of 8'], unit_pumpkin: ['row of 8', 'rows of 8'], unit_crops: ['field of 9 × 9', 'fields of 9 × 9'], unit_nether_wart: ['field of 9 × 9', 'fields of 9 × 9'], unit_kelp: ['plant', 'plants'], unit_amethyst: ['geode', 'geodes'], unit_lava: ['row of 8 cauldrons', 'rows of 8 cauldrons'], unit_eggs: ['pen with 24 chickens', 'pens with 24 chickens'], unit_iron: ['group of villagers', 'groups of villagers'], unit_spawner: ['spawner', 'spawners'], unit_mobs: ['farm', 'farms'],
+    answer: '{item} per hour', build: 'with {n} {unit}', buildNeed: 'Build {n} {unit} for that.',
+    layer: 'Layers: {n} of {all}', view: 'Building plan of {farm}, {n} layers high. The blocks are listed under Materials.', scene: 'Impression of {farm}, not a building plan.',
+    caption: 'This is one {unit}. Take off layers to look inside.', captionNone: 'No building plan: the shape of this farm depends on your design.',
+    output: 'Output', item: 'Item', perOne: 'Per {unit}, per hour', perHour: 'All together, per hour', inHours: 'In {h} hours', stacks: 'Stacks in that time',
+    materials: 'Materials', raw: 'Work back to raw materials', save: 'Save list', matText: 'For {n} {unit}, counted from the building plan. Each row stands on its own; leave one block between them, so that redstone and water do not connect.', matSingle: 'For {n} {unit}, counted from the building plan.', matNone: 'There is no list for this farm, because there are too many different designs. The output does hold for every design that matches the explanation below.',
+    stack: '{s} × {size}', stackRest: '{s} × {size} + {r}', loose: 'less than a stack', matItem: 'Material', matCount: 'Number', matStacks: 'Stacks', outFile: 'farm-materials.csv',
+    note_chest: 'A double chest (54 stacks) is full after {h} hours.', note_hopper: 'One hopper line handles 9,000 items per hour; you need at least {n}.', note_ripe: 'Without harvesting, half is ripe after {half} minutes and 95% after {most} minutes.',
+    note_cane: 'The observer watches one plant. The other seven are cut at the same time, even while still growing, so each reaches {p}% of that one plant.',
+    note_kills: '{n} kills per hour.', note_upper: 'This is the maximum. Waiting mobs and blocked places lower it.', note_buckets: 'Water buckets can be reused: two water sources side by side fill them again and again.', note_solid: 'Cobblestone stands for any solid, opaque block.', note_seeds: 'What you need to plant again has already been taken off the output.', note_fence: 'Place the fences against a temporary block first, then remove that block.', note_lavaBuckets: 'You also need an empty bucket for every load of lava. One lava bucket smelts 100 items.', note_hens: 'More than 24 chickens in one block die from cramming (max_entity_cramming = 24).', note_loss: 'A broken cactus can land on another cactus and disappear. Enter what you measure yourself under Loss.', note_mud: 'A hopper pulls items through mud and farmland, because those blocks are slightly lower.', note_slime: 'Count only the smallest slimes; only those drop slimeballs.', note_magma: 'Only larger magma cubes drop magma cream. Leave out the smallest ones; with a spawner the real output is therefore lower.',
+    how: 'How this is calculated', sources: 'Sources',
+    howGrow: 'Every tick, the game picks {speed} random blocks per piece of 16 × 16 × 16. So one block gets a turn {picks} times per hour on average.',
+    how_sugar_cane: 'Sugar cane grows one block after 16 turns. The row is harvested as soon as the watched plant is 3 high.', how_bamboo: 'Bamboo grows on 1 in 3 turns. Nothing above the piston is lost, so all growth counts. It needs light level 9.', how_cactus: 'A cactus grows one block after 16 turns. The fence beside the place where it grows breaks the new block at once, and keeps cactus flowers away.', how_melon: 'The stem uses the same growth chance as wheat, calculated from the wet farmland around it. Then it picks one of four sides; here one side is free. A melon gives 3 to 7 slices.', how_pumpkin: 'The stem uses the same growth chance as wheat, calculated from the wet farmland around it. Then it picks one of four sides; here one side is free.',
+    how_crops: 'The growth chance per turn is 1 / (rounded down(25 / points) + 1). The points are counted per plant from the drawing: wet farmland around it adds points, the same crop in both directions or diagonally halves them. That is why alternating rows grow faster. Beetroot skips 1 in 3 turns. You only harvest ripe plants.', how_nether_wart: 'Nether wart grows on 1 in 10 turns and is ripe after 3 steps. You only harvest ripe plants.', how_kelp: 'Kelp grows on 14% of its turns. This holds for a farm that harvests the plant before it stops growing.',
+    how_amethyst: 'A budding block grows on 1 in 5 turns, on one random side out of 6. After 4 steps a side holds a full cluster: 4 shards with a pickaxe. Pistons give 2, so half.', how_lava: 'A turn of the dripstone fills the empty cauldron with a chance of 15 in 256. A full cauldron waits until you empty it, so emptying more often gives more.', how_eggs: 'A chicken lays an egg every 6,000 to 12,000 ticks, every 7.5 minutes on average.', how_iron: 'Three scared villagers try to call a golem every 5 seconds, but only 30 seconds after they last saw one. A golem that lives longer therefore costs time. A golem drops 3 to 5 ingots. The villagers do need to sleep every day.',
+    how_spawner: 'A spawner makes 4 attempts per round and then waits 200 to 799 ticks. You have to be within 16 blocks.', how_mobs: 'Count how many mobs your farm kills per hour. The output is the average from the loot tables of the game, rounded the way the game does it.',
+    src_data: 'Loot tables and recipes of Minecraft {v}', src_code: 'Growth code of Minecraft {v}, visible in the changes made by Paper', src_wiki: 'Minecraft Wiki: {page}',
+    networkSealed: 'The calculation works without internet. Your settings stay in this browser.',
+    legal: 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.',
+    limits: ['The figures apply to Minecraft: Java Edition 26.4.1. Bedrock Edition grows differently and is not included.', 'All output is an average. In one hour it can be much higher or lower, especially for small farms.', 'The farm only works while the area is loaded and within the simulation distance.', 'The building plans were checked against the rules of the game, but not built in the game itself. Build one row first and try it.', 'Servers with Paper or Spigot can have different settings for growth, hoppers and spawners.'],
+  },
+};
+</script>
+<script>
+'use strict';
+// The screen. kit.js supplies $, el, t, num, download, recall, remember and start.
+let o = { ...Calc.DEFAULTS, ...recall('settings', {}) };
+if (!Calc.FARMS[o.farm]) o = { ...Calc.DEFAULTS };
+let turn = 2, layer = null, raw = false;
+const NIL = { spawner: 'spawner' };
+const name = (id) => Data.names[lang][id] ?? id;
+const unit = (n) => TEXT[lang][`unit_${o.farm}`][n === 1 ? 0 : 1];
+const minutes = (h) => num(h * 60, 0);
+const amount = (r) => num(r, r < 10 ? 2 : r < 100 ? 1 : 0);
+
+function icon(id) {
+  const c = el('canvas', { className: 'icon', width: 32, height: 32, ariaHidden: 'true' });
+  Draw.paint(c, [{ x: 0, y: 0, z: 0, id: NIL[id] ?? id }], { turn: 0, pad: 1 });
+  return c;
+}
+const FIELDS = {
+  n: { min: 1, max: 10000, whole: true }, want: { min: 1, max: 1e8 }, hours: { min: 0.1, max: 10000 }, speed: { min: 1, max: 4096, whole: true, hint: 'speedHint' }, loss: { min: 0, max: 99, hint: 'lossHint' },
+  every: { min: 1, max: 10000 }, kills: { min: 1, max: 1e6, hint: 'killsHint' }, success: { min: 1, max: 100, hint: 'successHint' }, alive: { min: 0, max: 600 }, faces: { min: 1, max: 5000, whole: true, hint: 'facesHint' },
+  fortune: { list: () => [0, 1, 2, 3] }, looting: { list: () => [0, 1, 2, 3] },
+  crop: { list: () => Calc.CROPS.map((c) => [c, name(c)]) }, beside: { list: () => [['', t('none')], ...Calc.CROPS.filter((c) => c !== o.crop).map((c) => [c, name(c)])] },
+  mob: { list: () => Object.keys(Data.mobs).map((m) => [m, name(`mob_${m}`)]).sort((a, b) => a[1].localeCompare(b[1])) }, spawnMob: { list: () => Calc.SPAWNER_MOBS.map((m) => [m, name(`mob_${m}`)]) },
+  player: { tick: true },
+};
+function set(key, value) { o[key] = value; if (key === 'crop' && o.beside === value) o.beside = ''; remember('settings', o); }
+function field(key, label) {
+  const f = FIELDS[key];
+  if (f.tick) return el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: o[key], onchange: (e) => { set(key, e.target.checked); show(); } }), el('span', {}, label));
+  let input;
+  if (f.list) {
+    input = el('select', { onchange: (e) => { const v = e.target.value; set(key, typeof Calc.DEFAULTS[key] === 'number' ? Number(v) : v); layer = null; fields(); show(); $(`f_${key}`).focus(); } },
+      ...f.list().map((x) => (Array.isArray(x) ? el('option', { value: x[0] }, x[1]) : el('option', { value: x }, String(x)))));
+    input.value = o[key];
+  } else {
+    const valid = (v) => Number.isFinite(v) && v >= f.min && v <= f.max;
+    input = el('input', { type: 'number', min: f.min, max: f.max, step: f.whole ? 1 : 'any', value: o[key],
+      oninput: (e) => { const v = f.whole ? Math.round(e.target.valueAsNumber) : e.target.valueAsNumber; if (valid(v)) { set(key, v); show(); } },
+      onchange: (e) => { e.target.value = o[key]; } });
+  }
+  input.id = `f_${key}`;
+  return el('label', {}, el('span', {}, label), input, ...(f.hint || key === 'n' ? [el('small', {}, key === 'n' ? unit(o.n) : t(f.hint))] : []));
+}
+function fields() {
+  $('goals').querySelectorAll('label').forEach((x) => x.remove());
+  for (const g of ['build', 'rate', 'total']) $('goals').append(el('label', {}, el('input', { type: 'radio', name: 'goal', checked: o.goal === g, onchange: () => { set('goal', g); goalFields(); show(); } }), el('span', {}, t(`goal_${g}`))));
+  goalFields();
+  const uses = Calc.FARMS[o.farm].options, grows = !['eggs', 'iron', 'spawner', 'mobs'].includes(o.farm);
+  $('options').replaceChildren(...[...uses, ...(grows ? ['speed'] : []), 'loss'].map((k) => field(k, t(k))));
+}
+function goalFields() {
+  $('goalFields').replaceChildren(...(o.goal === 'build' ? [field('n', t('n'))] : [field('want', t(`want_${o.goal}`))]), field('hours', t('hours')));
+}
+function pickFarm(id) {
+  set('farm', id); layer = null;
+  document.querySelectorAll('#farms button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.farm === id));
+  fields(); show();
+}
+
+function drawView(r) {
+  const blocks = r.blocks ?? Draw.SCENES[o.farm], ys = blocks.map((b) => b.y), low = Math.min(...ys), all = Math.max(...ys) - low + 1;
+  const shown = Math.min(layer ?? all, all);
+  $('layerBox').hidden = !r.blocks;
+  $('layer').min = 1; $('layer').max = all; $('layer').value = shown;
+  $('layerText').textContent = t('layer', { n: shown, all });
+  $('caption').textContent = r.blocks ? t('caption', { unit: unit(1) }) : t('captionNone');
+  $('view').setAttribute('aria-label', t(r.blocks ? 'view' : 'scene', { farm: t(`farm_${o.farm}`), n: all }));
+  Draw.paint($('view'), blocks, { turn, layer: low + shown - 1, pad: 12 });
+}
+function notes(r) {
+  const list = [], add = (key, vars) => list.push(t(key, vars)), uses = Calc.FARMS[o.farm].options;
+  if (r.kills) add('note_kills', { n: num(r.kills, 0) });
+  if (o.farm === 'spawner') add('note_upper');
+  if (r.half && o.farm !== 'lava') add('note_ripe', { half: minutes(r.half), most: minutes(r.most) });
+  if (r.share) add('note_cane', { p: num(r.share * 100, 0) });
+  if (['crops', 'nether_wart'].includes(o.farm)) add('note_seeds');
+  if (o.farm === 'cactus') add('note_loss');
+  if (o.farm === 'lava') add('note_lavaBuckets');
+  if (o.farm === 'eggs') add('note_hens');
+  const mob = uses.includes('mob') ? o.mob : uses.includes('spawnMob') ? o.spawnMob : '';
+  if (mob === 'slime') add('note_slime');
+  if (mob === 'magma_cube') add('note_magma');
+  if (r.chestHours) add('note_chest', { h: num(r.chestHours, 1) });
+  const total = r.items.reduce((s, [, n]) => s + n, 0);
+  if (total > 9000) add('note_hopper', { n: num(Math.ceil(total / 9000), 0) });
+  return list;
+}
+function stacks(id, n) {
+  const size = Calc.stackSize(id), s = Math.floor(n / size), r = n % size;
+  return size === 1 ? '' : !s ? t('loose') : t(r ? 'stackRest' : 'stack', { s: num(s, 0), size, r });
+}
+const needed = (r) => [...(raw ? Calc.raw(r.needs) : r.needs)].sort((a, b) => b[1] - a[1]);
+const WIKI = {
+  sugar_cane: ['Sugar_Cane', 'Tick', 'Observer', 'Mud'], bamboo: ['Bamboo', 'Tick', 'Mud'], cactus: ['Cactus', 'Tutorial:Cactus_farming', 'Tick'], melon: ['Tutorial:Pumpkin_and_melon_farming', 'Tutorial:Crop_farming', 'Mud'], pumpkin: ['Tutorial:Pumpkin_and_melon_farming', 'Tutorial:Crop_farming', 'Mud'],
+  crops: ['Tutorial:Crop_farming', 'Beetroot_Seeds', 'Tick'], nether_wart: ['Nether_Wart', 'Tick'], kelp: ['Kelp', 'Tick'], amethyst: ['Budding_Amethyst', 'Tick'], lava: ['Pointed_Dripstone', 'Tick'], eggs: ['Chicken', 'Game_rule'], iron: ['Iron_Golem', 'Tutorial:Iron_golem_farming'], spawner: ['Monster_Spawner', 'Looting'], mobs: ['Looting'],
+};
+const IN_CODE = ['sugar_cane', 'bamboo', 'cactus', 'melon', 'pumpkin', 'crops', 'nether_wart', 'spawner'];
+function link(text, href) { return el('li', {}, el('a', { href, target: '_blank', rel: 'noreferrer' }, text)); }
+
+function show() {
+  const r = Calc.run(o), first = r.items[0] ?? null;
+  $('big').textContent = first ? amount(first[1]) : '0';
+  $('what').textContent = first ? t('answer', { item: name(first[0]).toLowerCase() }) : '';
+  $('build').textContent = t(o.goal === 'build' ? 'build' : 'buildNeed', { n: num(r.n, 0), unit: unit(r.n) });
+  drawView(r);
+
+  $('perOne').textContent = t('perOne', { unit: unit(1) });
+  $('inHours').textContent = t('inHours', { h: num(o.hours, 1) });
+  $('out').replaceChildren(...r.items.map(([id, n], i) => el('tr', {}, el('th', { scope: 'row' }, el('span', { className: 'name' }, icon(id), name(id))),
+    ...[amount(r.each[i][1]), amount(n), num(n * o.hours, 0), num(n * o.hours / Calc.stackSize(id), 1)].map((x) => el('td', { className: 'n' }, x)))));
+  $('notes').replaceChildren(...notes(r).map((x) => el('li', {}, x)));
+
+  $('matTools').hidden = !r.needs;
+  const spaced = ['sugar_cane', 'bamboo', 'cactus', 'melon', 'pumpkin'].includes(o.farm);
+  $('matText').textContent = !r.needs ? t('matNone') : [t(spaced ? 'matText' : 'matSingle', { n: num(r.n, 0), unit: unit(r.n) }), r.needs.has('cobblestone') ? t('note_solid') : '', r.needs.has('mud') ? t('note_mud') : '', r.needs.has('water_bucket') ? t('note_buckets') : '', o.farm === 'cactus' ? t('note_fence') : ''].filter(Boolean).join(' ');
+  $('mats').replaceChildren(...(r.needs ? needed(r) : []).map(([id, n]) => el('li', {}, icon(id), el('span', {}, name(id)), el('b', {}, num(n, 0)), el('small', {}, stacks(id, n)))));
+
+  const grows = !['eggs', 'iron', 'spawner', 'mobs'].includes(o.farm);
+  $('howText').textContent = [grows ? t('howGrow', { speed: o.speed, picks: num(Calc.picks(o.speed), 1) }) : '', t(`how_${o.farm}`)].filter(Boolean).join(' ');
+  $('sources').replaceChildren(link(t('src_data', { v: Data.version }), 'https://github.com/misode/mcmeta/tree/data'),
+    ...(IN_CODE.includes(o.farm) ? [link(t('src_code', { v: Data.version }), 'https://github.com/PaperMC/Paper/tree/main/paper-server/patches/sources/net/minecraft/world/level')] : []),
+    ...WIKI[o.farm].map((p) => link(t('src_wiki', { page: p.replaceAll('_', ' ') }), `https://minecraft.wiki/w/${p}`)));
+}
+function render() { // at the start and after a change of language
+  $('farms').querySelectorAll('button').forEach((x) => x.remove());
+  for (const [id, f] of Object.entries(Calc.FARMS)) {
+    const b = el('button', { type: 'button', onclick: () => pickFarm(id) }, icon(f.icon), t(`farm_${id}`));
+    b.dataset.farm = id; b.setAttribute('aria-pressed', id === o.farm);
+    $('farms').append(b);
+  }
+  fields(); show();
+}
+$('turn').onclick = () => { turn = (turn + 1) % 4; show(); };
+$('layer').oninput = (e) => { layer = Number(e.target.value); show(); };
+$('rawToggle').onchange = (e) => { raw = e.target.checked; show(); };
+$('save').onclick = () => { const r = Calc.run(o); download(t('outFile'), Kit.toCsv([['matItem', 'matCount', 'matStacks'].map((k) => t(k)), ...needed(r).map(([id, n]) => [name(id), n, stacks(id, n)])], lang)); };
+addEventListener('resize', () => drawView(Calc.run(o)));
+if (innerWidth < 1080) $('more').open = false;
+start();
+$('clear').onclick = () => { o = { ...Calc.DEFAULTS }; layer = null; turn = 2; raw = false; $('rawToggle').checked = false; remember('settings', o); render(); };
+</script>
+</body>
+</html>
+<!-- fonts/LICENSE
+Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
