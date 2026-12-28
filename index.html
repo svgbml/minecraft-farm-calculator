@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Minecraft-farmrekenaar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<div id="sky">
+  <header>
+    <h1 data-t="app"></h1>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <label class="pick"><span class="hide" data-t="theme"></span><select id="theme"></select></label>
+      <button type="button" id="lang"></button>
+      <button type="button" id="help" data-t="help"></button>
+      <button type="button" id="clear" data-t="reset"></button>
+    </div>
+  </header>
+  <nav id="farms" aria-labelledby="farmsTitle"><h2 id="farmsTitle" class="hide" data-t="farms"></h2></nav>
+  <figure id="scene">
+    <canvas id="view" role="img"></canvas>
+    <figcaption>
+      <div class="row" id="viewTools">
+        <button type="button" id="turn" data-t="turn"></button>
+        <label id="layerBox"><span id="layerText"></span><input type="range" id="layer" min="0" max="5" step="1"></label>
+      </div>
+      <p id="caption"></p>
+    </figcaption>
+  </figure>
+  <section id="ask" aria-labelledby="answer">
+    <p id="answer" aria-live="polite"><strong id="big"></strong> <span id="what"></span></p>
+    <p id="build"></p>
+    <fieldset id="goals"><legend data-t="goal"></legend></fieldset>
+    <div id="goalFields" class="fields"></div>
+    <details id="more" open><summary data-t="settings"></summary><div id="options" class="fields"></div></details>
+  </section>
+</div>
+<main>
+  <section id="grass">
+    <div class="inner">
+      <h2 data-t="output"></h2>
+      <div class="scroll"><table>
+        <thead><tr><th data-t="item"></th><th class="n" id="perOne"></th><th class="n" data-t="perHour"></th><th class="n" id="inHours"></th><th class="n" data-t="stacks"></th></tr></thead>
+        <tbody id="out"></tbody>
+      </table></div>
+      <ul id="notes"></ul>
+    </div>
+  </section>
+  <section id="stone">
+    <div class="inner">
+      <div class="head"><h2 data-t="materials"></h2>
+        <div class="row" id="matTools">
+          <label class="check"><input type="checkbox" id="rawToggle"><span data-t="raw"></span></label>
+          <button type="button" id="save" data-t="save"></button>
+        </div></div>
+      <p id="matText"></p>
+      <ul id="mats"></ul>
+    </div>
+  </section>
+  <section id="bedrock">
+    <div class="inner">
+      <h2 data-t="how"></h2>
+      <p id="howText"></p>
+      <h3 data-t="sources"></h3>
+      <ul id="sources"></ul>
+      <p id="legal" data-t="legal"></p>
+    </div>
+  </section>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="data.js"></script>
+<script src="plans.js"></script>
+<script src="calc.js"></script>
+<script src="draw.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

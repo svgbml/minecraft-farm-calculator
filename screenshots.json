@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/Minecraft-Farm-Calculator.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Een suikerrietfarm in de Minecraft-farmrekenaar: bouwtekening, opbrengst per uur en materialen" }
+  ]
+}

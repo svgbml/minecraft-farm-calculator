@@ -1,0 +1,3 @@
+- Berekent de opbrengst van 14 soorten farms in Minecraft: Java Edition 26.4.1, of hoe groot je farm moet zijn voor een doel.
+- Negen farms hebben een draaibare bouwtekening die je laag voor laag bekijkt, met een materialenlijst tot op de grondstof.
+- De bouwtekeningen zijn nog niet in het spel zelf gebouwd. Probeer eerst één rij.
