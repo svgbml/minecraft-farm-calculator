@@ -4,6 +4,10 @@ Berekent wat een farm in Minecraft: Java Edition oplevert en welke materialen je
 
 *English: calculates the output and materials of Minecraft: Java Edition farms, or how big a farm has to be for a goal. Use the English button at the top.*
 
+<!-- screenshots:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img src="docs/screenshots/overview.png" alt="Een suikerrietfarm in de Minecraft-farmrekenaar: bouwtekening, opbrengst per uur en materialen" width="1200"></picture>
+<!-- screenshots:end -->
+
 ## Gebruiken
 
 1. Download `Minecraft-Farm-Calculator.html` bij [Releases](../../releases/latest).
